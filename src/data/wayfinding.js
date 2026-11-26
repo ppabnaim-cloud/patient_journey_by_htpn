@@ -1,21 +1,26 @@
 /* ===========================================================================
    wayfinding.js — the hospital locations, and how a patient gets to each.
 
-   TWO KINDS OF LINK PER LOCATION, AND THE REASON FOR BOTH
-   1. `directions` — opens Google Maps directions. The origin is deliberately
-      LEFT OUT of the URL: Google Maps then uses the device's own current
-      location automatically. That is what the patient wants, and it needs no
-      geolocation permission prompt from this app, which never sees or stores
-      a coordinate.
-      The destination is the location's full name as a text query. Text
-      resolution is very good but it is not a guarantee, which is why (2) exists.
-   2. `map` — the exact Google Maps link supplied by HTPN. Always correct,
-      because it points at a saved place rather than a search. Shown as the
-      secondary action, for anyone whose directions resolve oddly.
+   ONE KIND OF LINK PER LOCATION: THE SAVED PIN
+   `map` is the exact Google Maps link supplied by HTPN. It points at a saved
+   PLACE, so it opens where HTPN put it, every time. It is the only link this
+   app offers, and every location below has one.
 
-   When maps.app.goo.gl can be reached from a build environment, resolve each
-   short link to coordinates and put them in `latLng` below; `directions` then
-   switches to exact coordinates and (2) becomes unnecessary.
+   A "Get directions" button used to sit beside it, built by turning the
+   location's name into a Google Maps text query. IT WAS WITHDRAWN ON
+   26 NOVEMBER 2026, after patients were already using it, because a text
+   query cannot do this job: thirty-three of these locations are rooms,
+   counters and corridors INSIDE one hospital building, and they are not
+   separately named places on the map. Google resolves such a query to
+   whatever it judges closest — most often the hospital's main entrance,
+   sometimes somewhere else entirely — and the patient is sent to the wrong
+   door with no sign that anything went wrong. A pin cannot fail that way.
+
+   `destination` is kept below as each location's full official name. Nothing
+   links to it any more. It is still the right text to put in a URL if, and
+   only if, the short links are ever resolved to coordinates: directions to
+   an exact latitude and longitude would be accurate, and could then be
+   offered again. Directions to a name cannot be, and must not come back.
 
    NAMES
    Locations 1-8 were named by HTPN and are marked confirmed. Locations 9-21
@@ -28,15 +33,8 @@ const HOSPITAL = 'Hospital Tengku Permaisuri Norashikin, Kajang, Selangor'
 
 /* The Main Building's own saved place, as supplied by HTPN for the site card
    below. Every department on this page is inside that building, so it is the
-   pin for the three counters HTPN photographed without one — see the note
-   above them. */
+   fallback pin for any counter HTPN photographed without one of its own. */
 const MAIN_BUILDING_MAP = 'https://maps.app.goo.gl/39pox6E6PciNfYTz5'
-
-/* Origin omitted on purpose — see the note at the top of this file. */
-export function directionsUrl (destinationText) {
-  return 'https://www.google.com/maps/dir/?api=1&destination=' +
-         encodeURIComponent(destinationText) + '&travelmode=driving'
-}
 
 export const CAMPUSES = [
   {

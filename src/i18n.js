@@ -445,7 +445,8 @@ export const T = {
 
   /* --- wayfinding ---------------------------------------------------- */
   way_campuses: L('The two main sites', 'Dua Lokasi Utama'),
-  way_directions: L('Get directions', 'Dapatkan Arah'),
+  /* way_directions was removed on 26 Nov 2026 with the button it labelled.
+     See the note at the top of data/wayfinding.js. */
   way_exact: L('Exact location', 'Lokasi tepat'),
   way_sites_differ: L('Not the same place', 'Bukan tempat yang sama'),
   way_signboard: L('Look for the sign', 'Cari papan tanda'),

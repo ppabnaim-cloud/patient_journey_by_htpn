@@ -675,7 +675,7 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 }
 /* The photograph of the door, where HTPN supplied one. Full width across the
    top of the card, because it is what the patient matches against what they
-   are standing in front of; the icon, name and pin keep their row below it. */
+   are standing in front of; the icon and name keep their row below it. */
 .deptshot {
   flex: 1 1 100%; display: block; padding: 0; border: 0; background: none;
   cursor: pointer; border-radius: 9px; overflow: hidden; margin-bottom: 3px;
@@ -688,8 +688,8 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 }
 .deptcard .ic svg { width: 18px; height: 18px; }
 .deptcard .tx { min-width: 0; flex: 1; }
-/* The whole of this is one link to the directions. It is the card's main
-   action and deserves the card's whole width, not one line of it. */
+/* The whole of this is one link to the location's saved pin. It is the
+   card's only action and deserves the card's whole width, not one line. */
 .deptmain {
   flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 9px;
   text-decoration: none; color: inherit; border-radius: 9px;
@@ -699,14 +699,6 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 .deptcard .nm { display: block; font-size: 12.5px; font-weight: 650; line-height: 1.2; }
 .deptcard .sub { display: block; font-size: 10.5px; color: var(--brand); font-weight: 600; }
 .deptcard.unconfirmed .sub { color: var(--ink-faint); font-weight: 500; }
-/* A thumb is about 9mm across. The negative margin keeps the card looking
-   the same while giving the link a target somebody can actually hit. */
-.deptcard .pin {
-  flex: 0 0 auto; font-size: 10.5px; color: var(--brand); font-weight: 700;
-  text-decoration: underline; padding: 10px 6px; margin: -10px -2px -10px 0;
-  border-radius: 8px;
-}
-.deptcard .pin:hover { background: var(--brand-tint); }
 .deptcard.unconfirmed .ic { background: var(--line); color: var(--ink-faint); }
 
 /* ---------- triage: emergency or not ---------- */

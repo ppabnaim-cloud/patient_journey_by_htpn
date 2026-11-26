@@ -26,7 +26,7 @@ import { readText, draftMedicationsFrom, draftLabsFrom, draftDateFrom, ocrAvaila
 import { sendUsage, onUsageStatus, newDeviceCode, LAST_RECORD_FOR_DISPLAY } from './usage.js'
 import {
   CAMPUSES, DEPARTMENTS, DEPARTMENTS_WCC, groupedDepartments,
-  UNCONFIRMED_NOTE, directionsUrl, confirmedCount,
+  UNCONFIRMED_NOTE, confirmedCount,
   SITES_DIFFER
 } from './data/wayfinding.js'
 import {
@@ -1526,12 +1526,11 @@ function TabMeasurements ({ record, update, onEvent }) {
 /* =========================================================================
    TAB 4 — Finding Your Way
 
-   Every location offers two actions, and the reason for both is in
-   src/data/wayfinding.js: "Get directions" opens Google Maps with no origin in
-   the URL, so Maps starts from the device's own current position without this
-   app ever requesting, seeing or storing a coordinate; "Exact location" opens
-   the precise link HTPN supplied, which is always right because it points at a
-   saved place rather than a search.
+   Every location offers ONE action: "Exact location", which opens the precise
+   link HTPN supplied. It is always right because it points at a saved place
+   rather than a search. A directions button sat beside it until 26 Nov 2026
+   and was withdrawn; the reason is at the top of src/data/wayfinding.js and it
+   is the reason there is only one button now, not an oversight.
    ====================================================================== */
 
 /* ===========================================================================
@@ -1632,14 +1631,12 @@ function SiteView ({ site, go, onLightbox, children }) {
       <div className="card tight">
         <p className="card-t">{t(site.name)}</p>
         <p className="card-s">{t(site.blurb)}</p>
+        {/* One button, the saved pin. "Get directions" stood here and was
+            withdrawn — see the note at the top of wayfinding.js. */}
         <div className="btnrow" style={{ marginTop: 10 }}>
-          <a className="btn" style={{ flex: '1 1 58%' }} href={directionsUrl(site.destination)}
+          <a className="btn" style={{ flex: '1 1 100%' }} href={site.map}
              target="_blank" rel="noreferrer" onClick={() => go(site)}>
-            ➤ {t(T.way_directions)}
-          </a>
-          <a className="btn ghost" style={{ flex: '1 1 34%' }} href={site.map}
-             target="_blank" rel="noreferrer" onClick={() => go(site)}>
-            {t(T.way_exact)}
+            📍 {t(T.way_exact)}
           </a>
         </div>
       </div>
@@ -1678,12 +1675,12 @@ function DeptList ({ go, onLightbox, items = DEPARTMENTS }) {
                    onError={() => setBroken(b => ({ ...b, [d.id]: true }))} />
             </button>
           ) : null}
-          {/* The WHOLE card is the directions link, icon and name and all.
-              It used to be only the name: "➤ Get directions" sat beside it
-              looking exactly like a link, in the same purple, and did
-              nothing when tapped. Nobody would guess the name was the
-              target, so nobody could reach the directions. */}
-          <a className="deptmain" href={directionsUrl(d.destination)}
+          {/* The WHOLE card is the link, icon and name and all — a thumb
+              needs a target it can hit, and one line of text is not one.
+              It now opens the SAVED PIN. It used to open directions built
+              from the location's name, which sent patients to the wrong
+              door; see the note at the top of wayfinding.js. */}
+          <a className="deptmain" href={d.map}
              target="_blank" rel="noreferrer" onClick={() => go(d)}>
             <span className="ic"><Icon d={DEPT_ICONS[d.icon] || DEPT_ICONS.pin} /></span>
             <span className="tx">
@@ -1691,9 +1688,9 @@ function DeptList ({ go, onLightbox, items = DEPARTMENTS }) {
                   groupedDepartments(). Falls back to the flat index for the
                   WCC's list, which has no groups. */}
               <span className="nm">{(d.displayIndex ?? d.index)}. {t(d.name)}</span>
-              <span className="sub">➤ {t(T.way_directions)}</span>
+              <span className="sub">📍 {t(T.way_exact)}</span>
               {/* Why somebody comes here, where HTPN said. Not a
-                  restriction — every location below gives directions. */}
+                  restriction — every location below can be opened. */}
               {d.why ? <span className="dwhy">{t(d.why)}</span> : null}
               {/* At the door, the arrow IS the instruction, so the
                   signboard's own split is reproduced rather than
@@ -1716,15 +1713,9 @@ function DeptList ({ go, onLightbox, items = DEPARTMENTS }) {
               {d.sign ? <span className="dsign">{t(d.sign)}</span> : null}
             </span>
           </a>
-          {/* No saved pin was supplied for the three doors photographed along
-              a corridor. The slot is simply left empty rather than filled
-              with an apology: "Get directions" above it already works, and a
-              line of grey text here squeezed the name into a narrow column. */}
-          {d.map ? (
-            <a className="pin" href={d.map} target="_blank" rel="noreferrer" onClick={() => go(d)}>
-              {t(T.way_exact)}
-            </a>
-          ) : null}
+          {/* The separate "Exact location" link that sat here is gone: the
+              card itself is now that link, so a second copy of it would be
+              two ways to do one thing. */}
         </div>
   )
 
@@ -1825,12 +1816,8 @@ function TabWayfinding ({ onEvent, onLightbox }) {
                   <span className="nm">{t(c.name)}</span>
                   <span className="sub">{t(c.blurb)}</span>
                   <div className="acts">
-                    <a className="btn" href={directionsUrl(c.destination)} target="_blank" rel="noreferrer"
-                       onClick={() => go(c)}>➤ {t(T.way_directions)}</a>
-                    <a className="pin" href={c.map} target="_blank" rel="noreferrer"
-                       onClick={() => go(c)} style={{ fontSize: 12, color: 'var(--brand)', fontWeight: 700 }}>
-                      {t(T.way_exact)}
-                    </a>
+                    <a className="btn" href={c.map} target="_blank" rel="noreferrer"
+                       onClick={() => go(c)}>📍 {t(T.way_exact)}</a>
                   </div>
                 </div>
               </div>

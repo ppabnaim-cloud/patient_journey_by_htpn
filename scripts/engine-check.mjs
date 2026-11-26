@@ -4,7 +4,8 @@ import { SRC, BMI_BANDS, WAIST_THRESHOLD, FPG_BANDS, HBA1C_BANDS, LAB_PANEL } fr
 import { calcBMI, classifyBMI, classifyWaist, classifyBP } from '../src/engine/anthro.js'
 import { classifyResult } from '../src/engine/labs.js'
 import { reviewRecord, summarise } from '../src/engine/review.js'
-import { DEPARTMENTS, DEPARTMENTS_WCC, CAMPUSES, DEPT_GROUPS, groupedDepartments, directionsUrl } from '../src/data/wayfinding.js'
+import { DEPARTMENTS, DEPARTMENTS_WCC, CAMPUSES, DEPT_GROUPS, groupedDepartments } from '../src/data/wayfinding.js'
+import { readFileSync } from 'node:fs'
 import { readMedSheet, durationOf, durationLabel, normaliseFreq, readDate, MED_COLUMNS, expiryState, MED_STATUS } from '../src/engine/medsheet.js'
 
 const line = (s='') => console.log(s)
@@ -193,8 +194,10 @@ const wards = DEPARTMENTS.filter(d => d.icon === 'ward')
 /* Six cards, nine wards: 1 to 4 share one four-storey block and one pin. */
 check('six ward locations covering wards 1-9', wards.length, 6)
 check('every ward is numbered', wards.every(d => /\d/.test(d.name.ms)), true)
-const noDirections = ALL.filter(d => !d.destination || !directionsUrl(d.destination))
-check('every location can give directions', noDirections.map(d => d.name.en).join(', '), '')
+/* The pin is now the ONLY link, so a location without one is a location a
+   patient cannot open at all. This check used to allow that, because
+   "Get directions" covered the gap; that button was withdrawn on
+   26 Nov 2026 and this assertion is what replaces it. */
 const noPin = ALL.filter(d => !d.map)
 check('every location has an exact-location pin', noPin.map(d => d.name.en).join(', '), '')
 const badPin = ALL.filter(d => d.map && !/^https:\/\//.test(d.map))
@@ -204,12 +207,30 @@ check('every pin is a real link', badPin.map(d => d.name.en).join(', '), '')
 const pins = ALL.map(d => d.map)
 const dupes = [...new Set(pins.filter((u, i) => pins.indexOf(u) !== i))]
 check('WCC pins are all distinct', DEPARTMENTS_WCC.filter(d => dupes.includes(d.map)).length, 0)
-/* Each site's locations send their directions to THEIR OWN site. The two are
-   a kilometre apart, so a WCC counter resolving to the Main Building is the
-   exact failure this section exists to prevent. */
-check('WCC directions name the WCC',
+/* Each site's locations still name THEIR OWN site. Nothing links to this
+   text now, but it is the name a patient is read out at the counter and the
+   name any future coordinate link would carry, and the two sites are a
+   kilometre apart. */
+check('WCC locations name the WCC',
   DEPARTMENTS_WCC.every(d => /Wanita dan Kanak-Kanak/.test(d.destination)), true)
 check('both sites keep their own pin', CAMPUSES.every(c => !!c.map), true)
+/* THE WITHDRAWAL ITSELF. A name-based directions link resolves to whatever
+   Google judges closest, which inside one hospital building is the wrong
+   door, silently. It was shipped and patients used it. These two checks are
+   here so it cannot come back by accident: no builder, and no button. */
+const appSrc = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
+const i18nSrc = readFileSync(new URL('../src/i18n.js', import.meta.url), 'utf8')
+check('no name-based directions builder remains',
+  /maps\/dir\/\?api=1|travelmode=/.test(appSrc + i18nSrc), false)
+check('no "Get directions" button remains',
+  /way_directions/.test(appSrc), false)
+check('no "Get directions" string is left to render',
+  /way_directions:/.test(i18nSrc), false)
+/* Every location card and both site cards open a saved pin. Counted in the
+   source rather than asserted in prose, because the last time this section
+   changed, a button rendered with an empty href and the build still passed. */
+check('every maps link in the UI is a saved pin',
+  (appSrc.match(/href=\{(?:d|c|site)\.map\}/g) || []).length, 3)
 
 /* The medicines sheet: what the device can read off a label, and what it
    must refuse to guess at. */
