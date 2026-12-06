@@ -131,7 +131,7 @@ check('every finding carries a source', findings.every(f => !!f.source), true)
    kind of gap nobody notices until a patient is standing in a car park. */
 line('\n--- way-finding: both links on every location ---')
 const ALL = DEPARTMENTS.concat(DEPARTMENTS_WCC)
-check('thirty-three Main Building locations', DEPARTMENTS.length, 33)
+check('thirty-four Main Building locations', DEPARTMENTS.length, 34)
 /* Every location must sit under a heading. One with an unknown group still
    appears on screen, under a heading of its own — but it is a mistake, and
    this is where it gets caught rather than shipped. */
@@ -234,10 +234,10 @@ check('every maps link in the UI is a saved pin',
 /* The two site tabs carry a count, and they must count THE SAME THING, or
    the smaller site looks bigger. The WCC badge read
    DEPARTMENTS_WCC.length + FLOORS.length = 15: six pinned locations added
-   to nine building levels, next to "Main Building · 33" locations. A
-   patient reads fifteen places and finds six. Each badge is now a bare
-   count of that site's own locations, and arithmetic in either one fails
-   here. */
+   to nine building levels, next to a Main Building badge counting only
+   locations. A patient read fifteen places and found six. Each badge is
+   now a bare count of that site's own locations, and arithmetic in either
+   one fails here. */
 const badges = [...appSrc.matchAll(/\{t\(T\.way_(main|wcc)\)\} · \{([^}]*)\}/g)]
   .map(m => m[1] + '=' + m[2].trim())
 check('both site tabs count locations, and nothing else',

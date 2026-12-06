@@ -9,7 +9,7 @@
    A "Get directions" button used to sit beside it, built by turning the
    location's name into a Google Maps text query. IT WAS WITHDRAWN ON
    26 NOVEMBER 2026, after patients were already using it, because a text
-   query cannot do this job: thirty-three of these locations are rooms,
+   query cannot do this job: thirty-four of these locations are rooms,
    counters and corridors INSIDE one hospital building, and they are not
    separately named places on the map. Google resolves such a query to
    whatever it judges closest — most often the hospital's main entrance,
@@ -190,10 +190,9 @@ const DEPARTMENT_LIST = [
     ms: 'Unit Rekod Perubatan',
     map: 'https://maps.app.goo.gl/HnXQsXmNPuq3WvL19' },
 
-  /* The only entry supplied as coordinates rather than a saved place, so it
-     is the only one whose directions are exact to the metre. Coordinates are
-     better than a name here: "kaunter zon hijau" is not a thing Google Maps
-     can resolve by text. */
+  /* Supplied as coordinates rather than a saved place, so the pin is exact
+     to the metre. Coordinates are better than a name here: "kaunter zon
+     hijau" is not a thing Google Maps can resolve by text. */
   { icon: 'pharmacy',
     en: 'Pharmacy Green Zone Counter',
     group: 'urgent',
@@ -297,6 +296,18 @@ const DEPARTMENT_LIST = [
     en: 'Drive-through pharmacy',
     ms: 'Farmasi Pandu Lalu',
     map: 'https://maps.app.goo.gl/GXWeWkCcnNpeb7Hn7' },
+
+  /* Supplied by HTPN as coordinates, so the pin is exact to the metre.
+     The name is carried in English in both languages because that is how it
+     was given and "DRC" is what the door is known by; if the signboard
+     carries a Malay wording, it goes in `ms` and nowhere else. Nothing is
+     claimed here about what the centre does, what hours it keeps or who may
+     attend, because none of that was supplied. */
+  { icon: 'clinic',
+    group: 'out',
+    en: 'Diabetic Resource Centre (DRC)',
+    ms: 'Diabetic Resource Centre (DRC)',
+    latLng: '2.994262,101.792338' },
 
   { icon: 'surau',
     group: 'admin',

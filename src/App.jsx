@@ -1640,8 +1640,8 @@ function SiteView ({ site, go, onLightbox, children }) {
           </a>
         </div>
       </div>
-      {/* What is actually AT this site: the Main Building's nineteen
-          departments, the WCC's nine levels. The two-sites warning is not
+      {/* What is actually AT this site: the Main Building's locations,
+          the WCC's own locations and its nine levels. The two-sites warning is not
           repeated here — it is on "The two main sites" screen, which is the
           first thing this section opens on. */}
       {children}
@@ -1651,9 +1651,9 @@ function SiteView ({ site, go, onLightbox, children }) {
 }
 
 /* ===========================================================================
-   DeptList — the nineteen departments, shown under the Main Building.
+   DeptList — the locations of one site, shown under that site.
 
-   All nineteen are in that one building, which is why they sit inside its
+   The Main Building's are all in that one building, which is why they sit inside its
    screen rather than on a tab of their own. The building no longer needs
    naming on a bar above them: the patient is already on the Main Building
    screen, with its photograph at the top.
@@ -1741,7 +1741,7 @@ function DeptList ({ go, onLightbox, items = DEPARTMENTS }) {
    1. The two main sites — which of the two you are going to. Get this wrong
       and nothing else on this screen helps you; it is a kilometre, not a
       wrong corridor. So it opens here.
-   2. Main Building — the building, and the nineteen departments in it.
+   2. Main Building — the building, and the locations in it.
    3. WCC — the building, and its nine-level directory board.
 
    The departments and the floor board used to be two more sub-tabs of their
@@ -1772,7 +1772,8 @@ function TabWayfinding ({ onEvent, onLightbox }) {
           {/* Locations, the same thing the Main Building's badge counts.
               It read DEPARTMENTS_WCC.length + FLOORS.length = 15, which
               added six pinned places to nine building levels and gave a
-              number that is neither. Beside "Bangunan Utama · 33" a patient
+              number that is neither. Beside a Main Building badge that
+              counts only locations, a patient
               reads it as fifteen places and finds six. The nine levels are
               the directory board further down the same screen, under its
               own heading, and are not counted here. */}
