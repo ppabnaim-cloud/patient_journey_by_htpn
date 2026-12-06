@@ -231,6 +231,18 @@ check('no "Get directions" string is left to render',
    changed, a button rendered with an empty href and the build still passed. */
 check('every maps link in the UI is a saved pin',
   (appSrc.match(/href=\{(?:d|c|site)\.map\}/g) || []).length, 3)
+/* The two site tabs carry a count, and they must count THE SAME THING, or
+   the smaller site looks bigger. The WCC badge read
+   DEPARTMENTS_WCC.length + FLOORS.length = 15: six pinned locations added
+   to nine building levels, next to "Main Building · 33" locations. A
+   patient reads fifteen places and finds six. Each badge is now a bare
+   count of that site's own locations, and arithmetic in either one fails
+   here. */
+const badges = [...appSrc.matchAll(/\{t\(T\.way_(main|wcc)\)\} · \{([^}]*)\}/g)]
+  .map(m => m[1] + '=' + m[2].trim())
+check('both site tabs count locations, and nothing else',
+  badges.join(' '), 'main=DEPARTMENTS.length wcc=DEPARTMENTS_WCC.length')
+check('the WCC tab shows its six locations', DEPARTMENTS_WCC.length, 6)
 
 /* The medicines sheet: what the device can read off a label, and what it
    must refuse to guess at. */

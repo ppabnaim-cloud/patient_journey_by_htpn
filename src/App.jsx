@@ -1769,7 +1769,14 @@ function TabWayfinding ({ onEvent, onLightbox }) {
           {t(T.way_main)} · {DEPARTMENTS.length}
         </button>
         <button className="subtab" aria-selected={view === 'wcc'} onClick={() => setView('wcc')}>
-          {t(T.way_wcc)} · {DEPARTMENTS_WCC.length + FLOORS.length}
+          {/* Locations, the same thing the Main Building's badge counts.
+              It read DEPARTMENTS_WCC.length + FLOORS.length = 15, which
+              added six pinned places to nine building levels and gave a
+              number that is neither. Beside "Bangunan Utama · 33" a patient
+              reads it as fifteen places and finds six. The nine levels are
+              the directory board further down the same screen, under its
+              own heading, and are not counted here. */}
+          {t(T.way_wcc)} · {DEPARTMENTS_WCC.length}
         </button>
       </div>
 
