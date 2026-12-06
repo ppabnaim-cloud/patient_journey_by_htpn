@@ -298,15 +298,16 @@ const DEPARTMENT_LIST = [
     map: 'https://maps.app.goo.gl/GXWeWkCcnNpeb7Hn7' },
 
   /* Supplied by HTPN as coordinates, so the pin is exact to the metre.
-     The name is carried in English in both languages because that is how it
-     was given and "DRC" is what the door is known by; if the signboard
-     carries a Malay wording, it goes in `ms` and nowhere else. Nothing is
-     claimed here about what the centre does, what hours it keeps or who may
-     attend, because none of that was supplied. */
+     Both names were supplied too — the Malay one by HTPN on 6 Dec 2026, and
+     it is not a translation of the English. It is written exactly as given,
+     without the "(DRC)" the English name carries, because that abbreviation
+     was not part of what was supplied. Nothing is claimed here about what
+     the centre does, what hours it keeps or who may attend, for the same
+     reason. */
   { icon: 'clinic',
     group: 'out',
     en: 'Diabetic Resource Centre (DRC)',
-    ms: 'Diabetic Resource Centre (DRC)',
+    ms: 'Pusat Sumber Diabetik',
     latLng: '2.994262,101.792338' },
 
   { icon: 'surau',
