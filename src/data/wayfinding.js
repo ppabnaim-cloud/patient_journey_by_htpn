@@ -299,15 +299,15 @@ const DEPARTMENT_LIST = [
 
   /* Supplied by HTPN as coordinates, so the pin is exact to the metre.
      Both names were supplied too — the Malay one by HTPN on 6 Dec 2026, and
-     it is not a translation of the English. It is written exactly as given,
-     without the "(DRC)" the English name carries, because that abbreviation
-     was not part of what was supplied. Nothing is claimed here about what
-     the centre does, what hours it keeps or who may attend, for the same
-     reason. */
+     it is not a translation of the English. Both carry "(DRC)" because HTPN
+     confirmed the signboard does — the name on a card is what a patient
+     matches against the door. Nothing is claimed here about what the centre
+     does, what hours it keeps or who may attend, because none of that was
+     supplied. */
   { icon: 'clinic',
     group: 'out',
     en: 'Diabetic Resource Centre (DRC)',
-    ms: 'Pusat Sumber Diabetik',
+    ms: 'Pusat Sumber Diabetik (DRC)',
     latLng: '2.994262,101.792338' },
 
   { icon: 'surau',
