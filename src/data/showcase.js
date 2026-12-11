@@ -96,7 +96,9 @@ export const SHOWCASE = [
     line: { en: 'Two sites, forty locations, each with its own pin',
             ms: 'Dua lokasi utama, empat puluh tempat, setiap satu dengan pinnya' },
     tab: { en: 'Map', ms: 'Arah' },
-    theme: { base: '#5B2D8E', deep: '#331657' },
+    /* Moved off #5B2D8E on 11 Dec 2026: see the note at the foot of this
+       file. The two were 3 units apart, which is no distance at all. */
+    theme: { base: '#4A4066', deep: '#2A2440' },
     goTo: 'wayfinding' },
 
   /* Raja Permaisuri Agong on the ward, at the renaming of Hospital Kajang
@@ -160,23 +162,31 @@ export const SHOWCASE = [
     line: { en: 'Check your number before you set off',
             ms: 'Semak nombor giliran anda sebelum bertolak' },
     tab: { en: 'Queue', ms: 'Giliran' },
-    theme: { base: '#7B3FB5', deep: '#44206A' },
+    /* Moved off the violet #7B3FB5 on 11 Dec 2026, for the same reason, and
+       more urgently: this card sits NEXT TO MyUBAT in the row. */
+    theme: { base: '#1F5E7A', deep: '#123848' },
     goTo: 'iqms' },
 
-  /* DRAWN, and NOT the MyUBAT logo. myubat.pharmacy.gov.my is outside this
-     session's allowed hosts, and drawing something that merely resembles
-     another service's mark would be worse than drawing nothing. This is the
-     app's own medicines icon — HTPN's artwork, making no claim to be the
-     Pharmaceutical Services Programme's. When the real logo is supplied, set
-     `photo` to it and add `fit: 'contain'` so the wordmark is shown whole
-     rather than cropped. */
+  /* THE REAL MyUBAT LOGO, supplied by HTPN on 11 Dec 2026, replacing the
+     drawn stand-in. The mark itself is untouched: the file is the logo as
+     sent, trimmed of its blank margin and set on a card painted in its OWN
+     ground colour, #5E308D, sampled from the file. Nothing is recoloured,
+     stretched or cropped — the background is simply extended to 3:4.
+
+     NOT `fit: 'contain'`, which is what the plan was. The wordmark is white,
+     so it needs a dark ground; contain would have put it on the near-white
+     tint that rule uses and made it invisible. Extending its own ground is
+     the way to show a white-on-colour logo whole.
+
+     THE CARD TAKES THE LOGO'S PURPLE, which is why two other cards moved —
+     see the note at the foot of this file. */
   { id: 'myubat',
-    photo: 'showcase/myubat.svg',
+    photo: 'showcase/myubat.jpg',
     name: { en: 'MyUBAT', ms: 'MyUBAT' },
     line: { en: 'Your medicines, and where to collect them',
             ms: 'Ubat anda, dan di mana hendak mengambilnya' },
     tab: { en: 'Medicine', ms: 'Ubat' },
-    theme: { base: '#9C2F76', deep: '#5E1A46' },
+    theme: { base: '#5E308D', deep: '#331A4E' },
     goTo: 'myubat' }
 ]
 
@@ -191,12 +201,25 @@ export const SHOWCASE = [
       publication; a credit line can be added to each card if the licence
       asks for one.
 
-   2. TWO OF THE THREE DRAWN CARDS ARE STANDING IN FOR SOMETHING BETTER.
-      `appointments` wants a photograph of HTPN's own, and `myubat` wants the
-      real MyUBAT logo as a file. Neither is urgent and neither is dishonest
-      as it stands — each is the app's own icon on its own colour — but both
-      should be replaced rather than left indefinitely. The `record` card is
-      different: it is drawn on purpose and should stay drawn.
+   2. ONE DRAWN CARD IS STILL STANDING IN FOR SOMETHING BETTER.
+      `appointments` wants a photograph of HTPN's own. It is not urgent and
+      not dishonest as it stands — it is the app's own icon on its own
+      colour — but it should be replaced rather than left indefinitely. The
+      `record` card is different: it is drawn on purpose and should stay
+      drawn. `myubat` now carries the real logo.
+
+   3. WHY TWO CARDS CHANGED COLOUR WHEN THE MyUBAT LOGO ARRIVED.
+      The logo's own ground is #5E308D, and the card is painted in it so the
+      mark can be shown whole and unaltered. That purple was 3 units from
+      the wayfinding card's #5B2D8E — far closer than two cards in one row
+      can be and still be told apart — and 16 from the iQMS card's #7B3FB5,
+      which sits immediately beside it. Both moved, to a muted indigo and a
+      deep steel blue. Searched rather than guessed: of the candidates that
+      keep white text above 4.5:1 on the gradient, this pair leaves the
+      largest gap between the closest two cards in the row (25 units, and
+      48 between any two that are neighbours). The arithmetic is in
+      scripts/engine-check.mjs, which now fails the build on a near-twin
+      rather than only on an exact repeat.
    ------------------------------------------------------------------------ */
 
 /* The band's own wording. Shown only when SHOWCASE has entries. */

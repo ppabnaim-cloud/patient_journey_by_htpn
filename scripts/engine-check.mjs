@@ -266,6 +266,46 @@ check('every card has both theme colours',
 const bases = SHOWCASE.map(p => p.theme?.base)
 check('no two cards share a colour',
   [...new Set(bases.filter((c, i) => bases.indexOf(c) !== i))].join(', '), '')
+/* AN EXACT REPEAT IS NOT THE FAILURE THAT ACTUALLY HAPPENS. When the real
+   MyUBAT logo arrived its own purple was #5E308D and the wayfinding card
+   was #5B2D8E — three units apart in CIELAB, which no eye separates, and
+   the exact-match check above sailed past it. So: a real distance, and a
+   tighter bar for two cards that sit next to each other, where the band
+   changes colour as you move between them and has to be seen to. */
+const lab = (hex) => {
+  const v = [16, 8, 0].map(sh => (parseInt(hex.slice(1), 16) >> sh & 255) / 255)
+    .map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+  const [r, g, b] = v
+  let x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505
+  let y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  let z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089
+  const f = (t) => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116
+  ;[x, y, z] = [f(x), f(y), f(z)]
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)]
+}
+const dE = (a, b) => { const [p1, q1, r1] = lab(a), [p2, q2, r2] = lab(b)
+  return Math.hypot(p1 - p2, q1 - q2, r1 - r2) }
+const tooClose = [], tooCloseAdjacent = []
+for (let i = 0; i < bases.length; i++) for (let j = i + 1; j < bases.length; j++) {
+  const d = dE(bases[i], bases[j])
+  const label = `${SHOWCASE[i].id}/${SHOWCASE[j].id} ${d.toFixed(0)}`
+  if (d < 18) tooClose.push(label)
+  if (j === i + 1 && d < 30) tooCloseAdjacent.push(label)
+}
+check('no two cards are near-twins', tooClose.join(', '), '')
+check('two cards side by side are clearly different', tooCloseAdjacent.join(', '), '')
+/* White sits on this colour, and on the lighter band at the top of the
+   gradient mixed from it. 10px uppercase needs 4.5:1 against both. */
+const lum = (hex) => { const v = [16, 8, 0].map(sh => (parseInt(hex.slice(1), 16) >> sh & 255) / 255)
+    .map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] }
+const onWhite = (hex) => 1.05 / (lum(hex) + 0.05)
+const lighten = (hex) => '#' + [16, 8, 0]
+  .map(sh => Math.round((parseInt(hex.slice(1), 16) >> sh & 255) * 0.88 + 255 * 0.12)
+    .toString(16).padStart(2, '0')).join('')
+check('white reads on every card, at the top of the gradient too',
+  bases.filter(c => onWhite(lighten(c)) < 4.5)
+    .map(c => c + ' ' + onWhite(lighten(c)).toFixed(2)).join(', '), '')
 /* goTo is what stops the band being decoration, so a typo in one must fail
    the build rather than render a card that does nothing when tapped. */
 const tabIds = [...appSrc.matchAll(/\{ id: '([a-z]+)', label: T\.tab_/g)].map(m => m[1])
