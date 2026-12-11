@@ -27,7 +27,15 @@
               translated in this app, unlike a person's name.
    - `line`   one short sentence on what a patient does there. Optional: the
               card shows the name alone rather than invented prose.
-   - `tab`    the short word on the glass tab bar. Two or three syllables.
+   - `tab`    the short word on the glass tab bar. ONE OR TWO SYLLABLES, AND
+              CHECK IT IN ENGLISH TOO: seven English labels at the length the
+              Malay ones can carry put the row 58px past the bar on a 390px
+              phone and clipped the last one. Where the bottom tab bar
+              already has a plain short word for the same place, use that
+              word — Map, Public, Record, Queue, Medicine all match it, so a
+              patient does not learn two names for one destination. Where
+              the bottom bar abbreviates for want of room (Appt, Say), this
+              row has the space to say Dates and Feedback, and does.
    - `theme`  `base` colours the band and the title, `deep` the bottom of the
               gradient. The strip beneath is mixed from `base` at render, so
               it is light in daylight and dark at night without a second
@@ -87,7 +95,7 @@ export const SHOWCASE = [
     name: { en: 'Finding your way in HTPN', ms: 'Mencari arah di HTPN' },
     line: { en: 'Two sites, forty locations, each with its own pin',
             ms: 'Dua lokasi utama, empat puluh tempat, setiap satu dengan pinnya' },
-    tab: { en: 'Your way', ms: 'Arah' },
+    tab: { en: 'Map', ms: 'Arah' },
     theme: { base: '#5B2D8E', deep: '#331657' },
     goTo: 'wayfinding' },
 
@@ -111,7 +119,7 @@ export const SHOWCASE = [
     name: { en: "The public's role", ms: 'Peranan rakyat' },
     line: { en: 'Towards a healthier nation, and a less crowded hospital',
             ms: 'Ke arah negara sihat, dan hospital yang kurang sesak' },
-    tab: { en: 'The public', ms: 'Rakyat' },
+    tab: { en: 'Public', ms: 'Rakyat' },
     theme: { base: '#146B5F', deep: '#09423A' },
     goTo: 'rakyat' },
 
@@ -167,7 +175,7 @@ export const SHOWCASE = [
     name: { en: 'MyUBAT', ms: 'MyUBAT' },
     line: { en: 'Your medicines, and where to collect them',
             ms: 'Ubat anda, dan di mana hendak mengambilnya' },
-    tab: { en: 'Medicines', ms: 'Ubat' },
+    tab: { en: 'Medicine', ms: 'Ubat' },
     theme: { base: '#9C2F76', deep: '#5E1A46' },
     goTo: 'myubat' }
 ]
@@ -198,7 +206,10 @@ export const SHOWCASE_SECTION = {
     ms: 'Hospital Tengku Permaisuri Norashikin'
   },
   title: {
-    en: 'The hospital, its departments and facilities',
+    /* Shorter than the obvious translation of the Malay: "The hospital, its
+       departments and facilities" wrapped to two lines at every phone width
+       while the Malay sat on one. */
+    en: 'Hospital, departments and facilities',
     ms: 'Hospital, jabatan dan kemudahan'
   },
   open: { en: 'Open this', ms: 'Buka ini' },

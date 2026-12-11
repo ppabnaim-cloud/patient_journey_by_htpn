@@ -512,12 +512,17 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
   .showtabs { margin-left: 7px; margin-right: 7px; }
   .showtabs button { font-size: 10px; padding: 8px 7px; }
 }
-/* 360px — a Galaxy A-series, which is a lot of what walks into this
-   hospital — was 14px over, two pixels a tab. Four pixels back per tab
-   settles it. Below about 340 the row scrolls, which is what it is built
-   to do. */
-@media (max-width: 380px) {
+/* Two tighter steps, set by ENGLISH rather than Malay: the English labels
+   are the longer set, and the row has to fit in both languages or it fits
+   in neither. At 390px English was 7px over at the padding above, and at
+   360px — a Galaxy A-series, which is a lot of what walks into this
+   hospital — 5px over at the next step down. Below about 340 the row
+   scrolls, which is what it is built to do. */
+@media (max-width: 420px) {
   .showtabs button { padding: 8px 5px; letter-spacing: -.1px; }
+}
+@media (max-width: 375px) {
+  .showtabs button { padding: 8px 4px; }
 }
 
 /* Arrows and a count, because a swipe is unreachable by keyboard and five
