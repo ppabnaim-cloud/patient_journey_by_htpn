@@ -294,11 +294,25 @@ check('the band states the position as a count',
   /\{at \+ 1\} \/ \{SHOWCASE\.length\}/.test(bandSrc), true)
 /* A card promises "Open this" only where it opens something. */
 check('the open affordance is conditional on goTo', /here\.goTo \?/.test(bandSrc), true)
-/* Below the eight task cards, never above them: a patient opens this app
-   with an errand, and the errand gets the top of the screen. */
-const home = appSrc.slice(appSrc.indexOf('function TabHome'))
-check('the band sits below the task cards',
-  home.indexOf('hubgrid') < home.indexOf('<ShowcaseBand') && home.indexOf('<ShowcaseBand') > -1, true)
+/* The home screen is the band and nothing else. The grid of seven cards it
+   used to sit under was removed on 11 Dec 2026: it offered the same seven
+   destinations in the same order, and the tab bar offers them a third time.
+   These two assertions stop it coming back by accident and stop the count
+   being dropped with it. */
+const home = appSrc.slice(appSrc.indexOf('function TabHome'), appSrc.indexOf('function MonthView'))
+check('the home screen mounts the band', /<ShowcaseBand/.test(home), true)
+check('the hub grid has not come back', /hubgrid|hubcard/.test(appSrc), false)
+/* The count was the ONE thing the grid carried that the band did not, so
+   losing it in a later edit would be losing the only reason the grid was
+   worth more than the band. It is keyed by tab id now — the grid's version
+   counted into `records`, which is not a tab, so the record card's number
+   was computed and then silently never shown. */
+check('the home screen still computes a count', /const counts = \{/.test(home), true)
+check('the count is keyed by tab id, not by a name no tab has',
+  [...home.matchAll(/^\s{4}(\w+):/gm)].map(m => m[1]).filter(k => !tabIds.includes(k)).join(', '), '')
+check('the band is given the count', /<ShowcaseBand goTo=\{goTo\} counts=\{counts\}/.test(home), true)
+check('the count reaches the plate and the tabs',
+  /counts\[here\.id\] > 0/.test(bandSrc) && /counts\[p\.id\] > 0/.test(bandSrc), true)
 
 /* The medicines sheet: what the device can read off a label, and what it
    must refuse to guess at. */

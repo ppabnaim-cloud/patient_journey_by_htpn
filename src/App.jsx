@@ -530,29 +530,20 @@ function AppointmentCard ({ appt, today, lang, t, onCalendar, onRemove }) {
    Home — the landing screen.
 
    WHY IT EXISTS
-   Nine tabs across the bottom is a navigation bar, not an introduction. A
-   patient opening this for the first time sees nine small words and has no
+   Eight tabs across the bottom is a navigation bar, not an introduction. A
+   patient opening this for the first time sees eight small words and has no
    idea the app can find a department or check a queue. This screen says what
-   each part does in one line, in a card big enough to hit with a thumb.
+   each part does, in something big enough to hit with a thumb.
+
+   IT IS NOW ONE THING, NOT TWO. Until 11 Dec 2026 it held a grid of seven
+   cards AND a carousel of the same seven, in the same order, one above the
+   other. Dr Naim removed the grid. The carousel does that job: one card per
+   tab, named, described in a line, and opening the tab when tapped.
 
    It carries a count where a count is real and useful — appointments coming
    up, entries held — and shows nothing where the patient has entered nothing.
    No invented figures: the rule from the dashboard applies here too.
    ========================================================================= */
-const HUB_DESC = {
-  wayfinding: T.d_wayfinding,
-  feedback: T.d_feedback,
-  rakyat: T.d_rakyat,
-  record: T.d_record,
-  appointments: T.d_appointments,
-  iqms: T.d_iqms,
-  myubat: T.d_myubat
-}
-
-/* The hub follows the tab order, so the two can never disagree. Computed on
-   render rather than at module level: TABS is declared further down the file,
-   and reading it here at evaluation time is a temporal dead zone. */
-const hubItems = () => TABS.map(x => ({ id: x.id, desc: HUB_DESC[x.id] }))
 
 /* ===========================================================================
    ShowcaseBand — the hospital, its departments and its facilities, as
@@ -580,7 +571,7 @@ const hubItems = () => TABS.map(x => ({ id: x.id, desc: HUB_DESC[x.id] }))
    It renders NOTHING while data/showcase.js is empty, so the home screen is
    unchanged until HTPN supplies the photographs.
    ========================================================================= */
-function ShowcaseBand ({ goTo }) {
+function ShowcaseBand ({ goTo, counts = {} }) {
   const [t, lang] = useT()
   const [at, setAt] = useState(() => openingIndex())
   const touch = useRef(null)
@@ -621,7 +612,15 @@ function ShowcaseBand ({ goTo }) {
             </button>
           ))}
           <div className="showplate">
-            <span className="nm">{t(here.name)}</span>
+            {/* The count the hub grid used to carry. Shown only where there
+                is something to count: an empty record shows nothing rather
+                than a zero, which reads as a score. */}
+            <span className="nm">
+              {t(here.name)}
+              {counts[here.id] > 0 ? (
+                <i className="ct" aria-hidden="true">{counts[here.id]}</i>
+              ) : null}
+            </span>
             {here.line ? <span className="ln">{t(here.line)}</span> : null}
             {here.goTo ? <span className="op">{t(SHOWCASE_SECTION.open)} →</span> : null}
           </div>
@@ -632,7 +631,12 @@ function ShowcaseBand ({ goTo }) {
         <div className="showtabs" role="tablist">
           {SHOWCASE.map((p, i) => (
             <button type="button" key={p.id} role="tab" aria-selected={i === at}
-                    onClick={() => to(i)}>{t(p.tab)}</button>
+                    onClick={() => to(i)}>
+              {t(p.tab)}
+              {/* A dot, not a number: seven numbers would not fit at 360px,
+                  and the number itself is one tap away on the plate. */}
+              {counts[p.id] > 0 ? <i className="dot" aria-hidden="true" /> : null}
+            </button>
           ))}
         </div>
       </div>
@@ -650,50 +654,35 @@ function ShowcaseBand ({ goTo }) {
 }
 
 function TabHome ({ record, goTo }) {
-  const [t, lang] = useT()
   const today = isoDay(new Date())
+  /* KEYED BY TAB ID, which the grid's version was not: it counted into
+     `records` and `measurements`, and the tabs are called `record` and
+     `appointments`, so the record count was computed on every render and
+     then never matched anything. Only the two tabs that hold a patient's
+     own entries can carry a number; the other five have nothing to count. */
   const counts = {
     appointments: upcoming(record.appointments || [], today).length,
-    records: (record.medications?.length || 0) + (record.issues?.length || 0) +
-             (record.allergies?.length || 0) + (record.surgeries?.length || 0) +
-             (record.labs?.length || 0) + (record.imaging?.length || 0),
-    measurements: (record.measurements?.length || 0)
+    record: (record.medications?.length || 0) + (record.issues?.length || 0) +
+            (record.allergies?.length || 0) + (record.surgeries?.length || 0) +
+            (record.labs?.length || 0) + (record.imaging?.length || 0)
   }
-  const tabOf = (id) => TABS.find(x => x.id === id)
 
   return (
     <div className="pane">
       <div className="pane-body">
-        {/* No banner. The header above this screen already carries "Patient
-            Journey — Towards 1 Patient 1 Record"; repeating it here, with
-            four adjectives under it, cost a patient the top of the screen
-            and told them nothing. Straight to the buttons. */}
-        <div className="hubgrid">
-          {hubItems().map(h => {
-            const tab = tabOf(h.id)
-            const n = counts[h.id]
-            return (
-              <button type="button" className="hubcard" key={h.id} onClick={() => goTo(h.id)}>
-                <span className="hubic" style={{ background: `var(--c-${h.id}-t)` }}>
-                  <span style={{ color: `var(--c-${h.id})`, display: 'grid' }}>
-                    <Icon d={ICONS[h.id]} />
-                  </span>
-                </span>
-                <span className="hubname">{pick(tab.label, lang)}</span>
-                <span className="hubdesc">{t(h.desc)}</span>
-                {/* Only where there is something to count. An empty record
-                    shows no badge rather than a zero that reads as a score. */}
-                {n > 0 ? (
-                  <span className="hubcount" style={{ background: `var(--c-${h.id})` }}>{n}</span>
-                ) : null}
-              </button>
-            )
-          })}
-        </div>
-        {/* The management row sits BELOW the eight task cards, never above
-            them. A patient opens this app with an errand; the errand gets
-            the top of the screen. */}
-        <ShowcaseBand goTo={goTo} />
+        {/* THE HUB GRID IS GONE, on Dr Naim's instruction of 11 Dec 2026.
+            It and the band offered the same seven destinations in the same
+            order, one above the other, and the bottom tab bar offers them a
+            third time. Two of those three were a patient reading the same
+            list twice before doing anything.
+
+            What the grid alone carried was the COUNT — "3 upcoming
+            appointments" — and that is now on the band: the number on the
+            centred card's plate, and a dot on the tab of any card that has
+            one, so it is still visible without stepping through all seven.
+            The grid's one-line descriptions were already duplicated by each
+            card's own `line`. */}
+        <ShowcaseBand goTo={goTo} counts={counts} />
       </div>
     </div>
   )

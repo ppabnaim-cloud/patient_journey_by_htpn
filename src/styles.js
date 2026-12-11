@@ -463,6 +463,12 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
   display: flex; flex-direction: column; gap: 2px;
 }
 .showplate .nm { font-size: 14px; font-weight: 800; line-height: 1.2; }
+/* The count the hub grid used to carry, on the card it belongs to. On the
+   card's own colour, so it reads as part of that card and not as an alert. */
+.showplate .nm .ct { margin-left: 6px; padding: 0 6px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; font-style: normal; color: #fff;
+  background: var(--show); vertical-align: 1px; display: inline-block;
+  min-width: 18px; text-align: center; }
 .showplate .ln { font-size: 11px; font-weight: 600; color: var(--ink-soft); line-height: 1.3; }
 /* Shown only where the card actually opens something. Mixed towards the
    page's own text colour rather than used neat: that darkens it in daylight
@@ -482,17 +488,36 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 }
 .showtabs::-webkit-scrollbar { display: none; }
 .showtabs button {
+  position: relative;   /* the count dot is placed against this */
   flex: 1 0 auto; white-space: nowrap; border: 0; background: none; cursor: pointer;
   font: inherit; font-size: 11px; font-weight: 700; color: #fff;
   padding: 8px 10px; border-radius: 999px; transition: background 300ms ease, color 300ms ease;
 }
 .showtabs button[aria-selected="true"] { background: #fff; color: var(--show); }
-/* On a narrow phone the tabs only fit if they give up a little padding. The
-   row still scrolls past that, which a sixth entry or a long name needs,
-   but it should not scroll before it has to. */
-@media (max-width: 420px) {
+/* A dot, not a number: seven numbers would not fit at 360px. It says "there
+   is something here" at a glance, which is what the grid's badge did; the
+   number itself is one tap away on the plate.
+   ABSOLUTELY POSITIONED, so it costs no layout width. Inline, it pushed the
+   seven tabs past the bar at every phone width and turned a row that fitted
+   into one that scrolls — a worse trade than the dot is worth. */
+.showtabs button .dot { position: absolute; top: 5px; right: 6px;
+  width: 6px; height: 6px; border-radius: 999px; background: #fff; }
+.showtabs button[aria-selected="true"] .dot { background: var(--show); }
+/* A phone only fits all seven tabs if they give up a little padding. The
+   breakpoint is 460px rather than 420: seven tabs at full padding overflow
+   a 430px phone too, so the row was scrolling on a large handset while
+   fitting on a smaller one, which is backwards. The row still scrolls past
+   that where a name is long, but it should not scroll before it has to. */
+@media (max-width: 460px) {
   .showtabs { margin-left: 7px; margin-right: 7px; }
   .showtabs button { font-size: 10px; padding: 8px 7px; }
+}
+/* 360px — a Galaxy A-series, which is a lot of what walks into this
+   hospital — was 14px over, two pixels a tab. Four pixels back per tab
+   settles it. Below about 340 the row scrolls, which is what it is built
+   to do. */
+@media (max-width: 380px) {
+  .showtabs button { padding: 8px 5px; letter-spacing: -.1px; }
 }
 
 /* Arrows and a count, because a swipe is unreachable by keyboard and five
@@ -513,6 +538,19 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 
 /* Somebody who has asked their system not to animate gets the same carousel
    without the travel: it still changes, it just does not slide. */
+/* THE BAND IS NOW THE HOME SCREEN'S ONLY CONTENT, since the hub grid above
+   it was removed. Left alone it sat in the top third with a page of empty
+   background beneath it, which reads as something having failed to load.
+   So: it takes the vertical room on a tall phone, and whatever is still
+   spare is split above and below rather than all falling to the bottom.
+   Done with :only-child rather than a prop, because this is a fact about
+   the screen the band is on, not about the band itself. */
+.pane-body > .showband:only-child { margin-top: auto; margin-bottom: auto; }
+@media (min-height: 700px) {
+  .pane-body > .showband:only-child .showstage { height: 352px; }
+  .pane-body > .showband:only-child .showcard { width: 198px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .showcard, .showtop, .shownav { transition-duration: 1ms; }
 }
@@ -951,41 +989,12 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 .dwhy { display: block; margin-top: 3px; font-size: 11px; color: var(--brand);
   font-weight: 600; line-height: 1.35; }
 
-/* ---------- home hub ---------- */
-/* The landing screen. Big targets, one colour each, so a patient who opens
-   the app for the first time can see everything it does without reading a
-   tab bar of nine small words. */
-/* The banner that used to sit above the buttons is gone: it repeated the
-   header's own title and sub-title, and the four adjectives under it told a
-   patient nothing. The buttons start at the top of the screen. */
-
-.hubgrid { display: grid; grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: minmax(0, 1fr); gap: 10px; flex: 1 1 auto; min-height: 0;
-  max-height: 760px; }
-@media (max-width: 560px) {
-  /* A phone scrolls, so the cards take their own height instead of being
-     squeezed into one screenful. */
-  .hubgrid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; flex: 0 0 auto; }
-  .hubcard { min-height: 112px; }
-}
-.hubcard { display: flex; flex-direction: column; gap: 7px; align-items: flex-start;
-  justify-content: center;
-  padding: 14px 13px; border-radius: var(--r); border: 1px solid var(--line);
-  background: var(--card); cursor: pointer; text-align: left; min-height: 104px;
-  transition: transform .12s ease, box-shadow .12s ease; }
-.hubcard:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.10); }
-.hubcard:active { transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) { .hubcard { transition: none; } .hubcard:hover { transform: none; } }
-.hubic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-  flex: 0 0 auto; }
-.hubic svg { width: 26px; height: 26px; }
-.hubname { font-size: 15px; font-weight: 750; color: var(--ink); line-height: 1.25; }
-.hubdesc { font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; }
-.hubbadge { position: absolute; }
-.hubcard { position: relative; }
-.hubcount { position: absolute; top: 9px; right: 9px; min-width: 19px; height: 19px;
-  padding: 0 5px; border-radius: 999px; font-size: 11px; font-weight: 800;
-  display: grid; place-items: center; color: #fff; }
+/* ---------- home ---------- */
+/* The hub grid that lived here is gone (11 Dec 2026). It offered the same
+   seven destinations as the band below it and the tab bar beneath that, so
+   a patient read the same list twice before doing anything. Its rules went
+   with it rather than being left to rot; git holds them if the grid is ever
+   wanted back. */
 
 .linkgrid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
 @media (max-width: 560px) { .linkgrid2 { grid-template-columns: 1fr; } }

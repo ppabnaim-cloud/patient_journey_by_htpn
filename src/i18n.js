@@ -184,20 +184,16 @@ export const T = {
   appt_pick_dept: L('Choose a department', 'Pilih jabatan'),
   appt_pick_clinic: L('Choose a clinic or unit', 'Pilih klinik atau unit'),
   /* --- feedback (tab 9) --- */
-  /* --- the home hub --- */
-  home_title: L('Patient Journey', 'Perjalanan Pesakit'),
-  home_lead: L('Everything in one place. Tap any card to open it.', 'Semuanya di satu tempat. Ketik mana-mana kad untuk membukanya.'),
+  /* --- the home screen --- */
+  /* The hub grid's one-line descriptions (d_appointments, d_record,
+     d_wayfinding, d_iqms, d_myubat, d_rakyat, d_feedback) went with the grid
+     on 11 Dec 2026, along with home_title and home_lead, which nothing had
+     rendered for some time. Each card in the band carries its own `line` in
+     both languages, in src/data/showcase.js, so no wording was lost — it
+     moved. d_dashboard, d_records and d_measurements described screens that
+     are no longer separate tabs and were already unreferenced. Git holds
+     every one of them if a grid is ever wanted back. */
   home_back: L('Home', 'Utama'),
-  d_appointments: L('Your clinic dates, and a reminder the day before', 'Tarikh klinik anda, dan peringatan sehari sebelumnya'),
-  d_record: L('Your conditions, medicines, results and scans', 'Penyakit, ubat, keputusan dan imbasan anda'),
-  d_dashboard: L('Your readings over time, at a glance', 'Bacaan anda dari semasa ke semasa, sepintas lalu'),
-  d_records: L('Medicines, allergies, operations, results', 'Ubat, alahan, pembedahan, keputusan'),
-  d_measurements: L('Weight, blood pressure, sugar, steps', 'Berat, tekanan darah, gula, langkah'),
-  d_wayfinding: L('Find the right building and department', 'Cari bangunan dan jabatan yang betul'),
-  d_iqms: L('Check the queue before you set off', 'Semak giliran sebelum anda bertolak'),
-  d_myubat: L('Have repeat medicines delivered', 'Dapatkan ubat ulangan dihantar ke rumah'),
-  d_rakyat: L('Your part in a healthier nation', 'Peranan anda ke arah negara sihat'),
-  d_feedback: L('Thank the team, or tell us what to fix', 'Hargai pasukan kami, atau beritahu apa perlu diperbaiki'),
   /* --- the merged record section --- */
   tab_rec: L('1 Patient 1 Record', '1 Pesakit 1 Rekod'),
   short_rec: L('Record', 'Rekod'),
