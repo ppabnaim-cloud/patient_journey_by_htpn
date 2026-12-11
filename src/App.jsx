@@ -612,7 +612,11 @@ function ShowcaseBand ({ goTo }) {
                        opens its tab where it has one, and otherwise stays a
                        photograph rather than pretending to be a button. */
                     onClick={() => (i === at ? (p.goTo && goTo(p.goTo)) : to(i))}
-                    aria-label={pick(p.name, lang)}>
+                    aria-label={pick(p.name, lang)}
+                    /* A photograph fills the card. A poster or a logo is
+                       shown whole instead: cropping one loses the half of
+                       its argument that was in the cropped part. */
+                    data-fit={p.fit || 'cover'}>
               <img src={p.photo} alt="" loading="lazy" />
             </button>
           ))}

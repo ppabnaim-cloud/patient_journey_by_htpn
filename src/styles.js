@@ -434,6 +434,12 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 }
 .showcard img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
   background: color-mix(in srgb, var(--show) 22%, #000); }
+/* A logo or a poster is shown whole on the card's own colour rather than
+   cropped to fill it. The app already holds this line for the poster grid:
+   an image cropped to fit a box has lost whatever was in the cropped part,
+   and for a logo that is usually the words. */
+.showcard[data-fit="contain"] img { object-fit: contain; padding: 14px;
+  background: color-mix(in srgb, var(--show) 10%, #fff); }
 .showcard[data-off="0"]  { transform: translateX(-50%) scale(1); z-index: 6; opacity: 1; }
 .showcard[data-off="-1"] { transform: translateX(-118%) scale(.74) translateY(6%); z-index: 5; opacity: .94; }
 .showcard[data-off="1"]  { transform: translateX(18%) scale(.74) translateY(6%); z-index: 5; opacity: .94; }
