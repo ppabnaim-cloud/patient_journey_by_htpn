@@ -2,11 +2,17 @@
    showcase.js — "Hospital, jabatan dan kemudahan", the photograph carousel
    at the foot of the home screen.
 
-   NOTHING RENDERS UNTIL THIS FILE HAS ENTRIES.
-   SHOWCASE is empty, so the band returns null and the home screen is exactly
-   as it was. That is deliberate: patients are using this app, and a row of
-   grey boxes would be the app showing something it does not have. Fill the
-   array and the band appears.
+   ONE CARD PER TAB, SEVEN OF THEM, IN TAB ORDER. The engine check fails the
+   build if a tab has no card, because a row of six beside a grid of seven is
+   the app quietly dropping something. An empty array is also a valid state:
+   the band returns null and the home screen is exactly as it was, which is
+   what shipped while the photographs were being gathered.
+
+   A CARD IS A PHOTOGRAPH OR IT IS DRAWN. Four are photographs HTPN supplied.
+   Three are SVG artwork in public/showcase/ — the app's own icon, at size,
+   on the card's own colour. Drawn is not a placeholder: it claims nothing
+   about a place or a person, which for the record card is the whole reason
+   it is drawn rather than photographed.
 
    WHAT A GOOD PHOTOGRAPH IS HERE
    The card is a 3:4 upright rectangle and the image is cropped to fill it,
@@ -37,7 +43,7 @@
    put the one you most want seen in the centre of the array rather than
    first.
 
-   WORKED EXAMPLE, for when the photographs arrive:
+   WORKED EXAMPLE:
 
      {
        id: 'kecemasan',
@@ -59,9 +65,17 @@
 
 export const SHOWCASE = [
   /* The order is the TAB ORDER, as the hub grid's is, so the two can never
-     disagree about what this app contains. The band opens on the MIDDLE
-     entry, which once all seven are supplied is "1 Patient 1 Record" — the
-     line the header already carries. */
+     disagree about what this app contains. All seven tabs are here, and the
+     engine check fails the build if one goes missing: a row of six beside a
+     grid of seven is the app quietly dropping something.
+
+     The band opens on the MIDDLE entry, which with seven is "1 Patient 1
+     Record" — the line the header already carries.
+
+     FOUR ARE PHOTOGRAPHS AND THREE ARE DRAWN. A drawn card is not a
+     placeholder graphic: it is the app's own icon, at size, on the card's
+     own colour, and it claims nothing about a place or a person. Where HTPN
+     later supplies a photograph, swap `photo` and delete the SVG. */
 
   /* Hospital Kajang from the air, the Emergency ramp on the left and the
      signboard on the front of the Main Building. Supplied by HTPN from
@@ -98,8 +112,36 @@ export const SHOWCASE = [
     line: { en: 'Towards a healthier nation, and a less crowded hospital',
             ms: 'Ke arah negara sihat, dan hospital yang kurang sesak' },
     tab: { en: 'The public', ms: 'Rakyat' },
-    theme: { base: '#17796B', deep: '#0C4C43' },
+    theme: { base: '#146B5F', deep: '#09423A' },
     goTo: 'rakyat' },
+
+  /* DRAWN, and deliberately not photographed. A synthetic picture of a
+     medical record, in the one part of this app whose claim is that it keeps
+     the patient's own record honest, is the single place a decorative
+     invention would undercut the thing it decorates. Four hospital marks
+     feeding one sheet is the tab itself, drawn. It sits in the centre of the
+     row, so it is the card the band opens on. */
+  { id: 'record',
+    photo: 'showcase/record.svg',
+    name: { en: '1 Patient 1 Record', ms: '1 Pesakit 1 Rekod' },
+    line: { en: 'Every hospital you attend, in one record you hold',
+            ms: 'Setiap hospital anda hadiri, dalam satu rekod milik anda' },
+    tab: { en: 'Record', ms: 'Rekod' },
+    theme: { base: '#2563A8', deep: '#17406E' },
+    goTo: 'record' },
+
+  /* DRAWN, for want of a photograph rather than on principle: replace it the
+     moment HTPN supplies one. Three marked days and one carrying two is the
+     point of the tab — two clinics at two hospitals do not know about each
+     other, and the patient is the only person who can see both. */
+  { id: 'appointments',
+    photo: 'showcase/appointments.svg',
+    name: { en: 'Your appointments', ms: 'Temujanji anda' },
+    line: { en: 'Several hospitals on one calendar, and the clashes marked',
+            ms: 'Beberapa hospital dalam satu kalendar, pertembungan ditanda' },
+    tab: { en: 'Dates', ms: 'Temujanji' },
+    theme: { base: '#8C4A0A', deep: '#5A2F05' },
+    goTo: 'appointments' },
 
   /* The head of HTPN's own iQMS poster — the crest, the name and the two
      screens a patient will recognise. Cropped from public/posters, which is
@@ -111,13 +153,23 @@ export const SHOWCASE = [
             ms: 'Semak nombor giliran anda sebelum bertolak' },
     tab: { en: 'Queue', ms: 'Giliran' },
     theme: { base: '#7B3FB5', deep: '#44206A' },
-    goTo: 'iqms' }
+    goTo: 'iqms' },
 
-  /* STILL TO COME, and each will slot into its place in the tab order:
-       record        — no photograph yet; see the note below
-       appointments  — awaiting a photograph from HTPN
-       myubat        — awaiting the MyUBAT logo as a file, with fit: 'contain'
-  */
+  /* DRAWN, and NOT the MyUBAT logo. myubat.pharmacy.gov.my is outside this
+     session's allowed hosts, and drawing something that merely resembles
+     another service's mark would be worse than drawing nothing. This is the
+     app's own medicines icon — HTPN's artwork, making no claim to be the
+     Pharmaceutical Services Programme's. When the real logo is supplied, set
+     `photo` to it and add `fit: 'contain'` so the wordmark is shown whole
+     rather than cropped. */
+  { id: 'myubat',
+    photo: 'showcase/myubat.svg',
+    name: { en: 'MyUBAT', ms: 'MyUBAT' },
+    line: { en: 'Your medicines, and where to collect them',
+            ms: 'Ubat anda, dan di mana hendak mengambilnya' },
+    tab: { en: 'Medicines', ms: 'Ubat' },
+    theme: { base: '#9C2F76', deep: '#5E1A46' },
+    goTo: 'myubat' }
 ]
 
 /* ---------------------------------------------------------------------------
@@ -131,12 +183,12 @@ export const SHOWCASE = [
       publication; a credit line can be added to each card if the licence
       asks for one.
 
-   2. THE RECORD CARD HAS NO PHOTOGRAPH, and it should not have a generated
-      one. A synthetic picture of a medical record, in an app whose whole
-      claim is that it keeps the patient's own record honest, is the one
-      place a decorative invention would undercut the thing it decorates.
-      A drawn card — the app's own icon on its own colour, made as artwork
-      rather than a photograph — says the same thing and claims nothing.
+   2. TWO OF THE THREE DRAWN CARDS ARE STANDING IN FOR SOMETHING BETTER.
+      `appointments` wants a photograph of HTPN's own, and `myubat` wants the
+      real MyUBAT logo as a file. Neither is urgent and neither is dishonest
+      as it stands — each is the app's own icon on its own colour — but both
+      should be replaced rather than left indefinitely. The `record` card is
+      different: it is drawn on purpose and should stay drawn.
    ------------------------------------------------------------------------ */
 
 /* The band's own wording. Shown only when SHOWCASE has entries. */

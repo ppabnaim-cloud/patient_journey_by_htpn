@@ -272,6 +272,14 @@ const tabIds = [...appSrc.matchAll(/\{ id: '([a-z]+)', label: T\.tab_/g)].map(m 
 check('the tab ids were found to check goTo against', tabIds.length > 0, true)
 check('every goTo names a real tab',
   SHOWCASE.filter(p => p.goTo && !tabIds.includes(p.goTo)).map(p => p.id + '->' + p.goTo).join(', '), '')
+/* ONE CARD PER TAB, IN TAB ORDER. A band of six beside a grid of seven is
+   the app quietly dropping something, and a band in a different order from
+   the grid teaches a patient one order and then contradicts it. Both are
+   build failures rather than things to notice on a screenshot. Only an
+   empty array is exempt: that is the shipped state while photographs are
+   being gathered. */
+check('the band carries one card per tab, in tab order',
+  SHOWCASE.length ? SHOWCASE.map(p => p.id).join(',') : tabIds.join(','), tabIds.join(','))
 check('the band opens on the middle of the row', openingIndex(),
   SHOWCASE.length ? Math.floor((SHOWCASE.length - 1) / 2) : 0)
 check('a card more than two from centre is off-stage', slotOf(0, 3), 'far')

@@ -413,8 +413,14 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
     color-mix(in srgb, var(--show) 88%, #fff) 0%, var(--show) 34%, var(--show-deep) 100%);
   transition: background 560ms cubic-bezier(.22, .61, .36, 1);
 }
+/* FULL WHITE, no opacity. At 10px this line needs 4.5:1 against the top of
+   the gradient, and on the rose and blue cards the .84 it carried took it to
+   4.20 and 4.37 — below AA on two of the seven. Measured off painted pixels
+   rather than computed from the token, because the ground here is a
+   gradient, not a flat colour. The line is already small, uppercase and
+   letterspaced; it does not also need dimming. */
 .showeyebrow {
-  margin: 0 14px 1px; text-align: center; color: #fff; opacity: .84;
+  margin: 0 14px 1px; text-align: center; color: #fff;
   font-size: 10px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase;
 }
 .showtitle { margin: 0 14px 10px; text-align: center; color: #fff; font-size: 18px;
