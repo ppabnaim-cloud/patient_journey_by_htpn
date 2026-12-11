@@ -39,6 +39,7 @@ import {
 } from './engine/medsheet.js'
 import { IQMS, MYUBAT, EMERGENCY } from './data/services.js'
 import { SECTION as POSTER_SECTION, ROLES, POSTERS, postersForRole } from './data/posters.js'
+import { LEADERS, LEADER_SECTION, openingIndex, slotOf } from './data/leaders.js'
 import { TRIAGE, TRIAGE_SOURCE } from './data/triage.js'
 import { CAMPAIGN, HASHTAG } from './data/campaign.js'
 import { TAGS, TEMPLATES, GROUPS, HTPN_PAGE, TEMPLATE_NOTE, UNCHECKED_NOTE, BEFORE_POSTING } from './data/templates.js'
@@ -553,6 +554,116 @@ const HUB_DESC = {
    and reading it here at evaluation time is a temporal dead zone. */
 const hubItems = () => TABS.map(x => ({ id: x.id, desc: HUB_DESC[x.id] }))
 
+/* ===========================================================================
+   LeaderBand — the management row at the foot of the home screen.
+
+   Modelled on the school-homepage carousel pattern: cut-out portraits fanned
+   around a centred one, a glass tab bar, and the band's colour following
+   whoever is centre-stage.
+
+   THREE THINGS IT DOES NOT DO.
+   It never advances on its own. Content that moves by itself fails WCAG
+   2.2.2 without a pause control, and it penalises exactly the people this
+   app is for: older patients, and anyone reading their second language at
+   their own pace.
+   It is not swipe-only. Swipe is there, but so are two arrows and a
+   "3 / 5" counter, because a gesture is unreachable by keyboard, hard with
+   a tremor, and five dots are not countable at a glance.
+   It renders NOTHING while data/leaders.js is empty, so the home screen is
+   unchanged until HTPN supplies the photographs and the names.
+   ========================================================================= */
+function LeaderBand () {
+  const [t, lang] = useT()
+  const [at, setAt] = useState(() => openingIndex())
+  const touch = useRef(null)
+  if (!LEADERS.length) return null
+
+  const who = LEADERS[at] || LEADERS[0]
+  const go = (i) => setAt(Math.max(0, Math.min(LEADERS.length - 1, i)))
+  const theme = {
+    '--lead': who.theme.base,
+    '--lead-soft': who.theme.soft,
+    '--lead-deep': who.theme.deep
+  }
+
+  return (
+    <section className="leadband" style={theme}
+             aria-label={pick(LEADER_SECTION.title, lang)}>
+      <div className="leadtop">
+        <p className="leadeyebrow">{t(LEADER_SECTION.eyebrow)}</p>
+        <h2 className="leadtitle">{t(LEADER_SECTION.title)}</h2>
+
+        {/* The hospital's own outline, behind one person only — whoever the
+            data marks, the way the school page puts the building behind the
+            head teacher and nobody else. */}
+        <svg className={'leadvector' + (who.building ? ' on' : '')}
+             viewBox="0 0 420 150" aria-hidden="true">
+          <g fill="#fff">
+            <rect x="24" y="66" width="372" height="84" rx="5" opacity=".30" />
+            <path d="M24 66 L210 24 L396 66 Z" opacity=".40" />
+            <rect x="186" y="104" width="48" height="46" rx="3" opacity=".55" />
+            <g opacity=".46">
+              {[46, 80, 114, 148, 252, 286, 320, 354].map(x => (
+                <g key={x}>
+                  <rect x={x} y="84" width="20" height="16" rx="2" />
+                  <rect x={x} y="112" width="20" height="16" rx="2" />
+                </g>
+              ))}
+            </g>
+          </g>
+        </svg>
+
+        <div className="leadstage"
+             onTouchStart={(e) => { touch.current = e.touches[0].clientX }}
+             onTouchEnd={(e) => {
+               if (touch.current === null) return
+               const dx = e.changedTouches[0].clientX - touch.current
+               if (Math.abs(dx) > 36) go(at + (dx < 0 ? 1 : -1))
+               touch.current = null
+             }}>
+          {LEADERS.map((p, i) => (
+            <button type="button" key={p.id} className="leadface"
+                    data-off={slotOf(i, at)} onClick={() => go(i)}
+                    aria-label={p.name + ' — ' + pick(p.role, lang)}>
+              <img src={p.photo} alt="" loading="lazy" />
+            </button>
+          ))}
+          <div className="leadplate">
+            <span className="nm">{who.name}</span>
+            <span className="rl">{t(who.role)}</span>
+          </div>
+        </div>
+
+        {/* Tap a tab and the carousel goes to that person, which is the one
+            way to reach someone without passing through everyone between. */}
+        <div className="leadtabs" role="tablist">
+          {LEADERS.map((p, i) => (
+            <button type="button" key={p.id} role="tab" aria-selected={i === at}
+                    onClick={() => go(i)}>{t(p.tab)}</button>
+          ))}
+        </div>
+      </div>
+
+      <div className="leadnav">
+        <button type="button" onClick={() => go(at - 1)} disabled={at === 0}
+                aria-label={t(LEADER_SECTION.prev)}>‹</button>
+        <span className="n">{at + 1} / {LEADERS.length}</span>
+        <button type="button" onClick={() => go(at + 1)}
+                disabled={at === LEADERS.length - 1}
+                aria-label={t(LEADER_SECTION.next)}>›</button>
+      </div>
+
+      {/* Left out where the data gives no portfolio, rather than filled. */}
+      {who.portfolio ? (
+        <div className="leadfoot">
+          <p className="k">{t(LEADER_SECTION.portfolioLabel)}</p>
+          <p className="v">{t(who.portfolio)}</p>
+        </div>
+      ) : null}
+    </section>
+  )
+}
+
 function TabHome ({ record, goTo }) {
   const [t, lang] = useT()
   const today = isoDay(new Date())
@@ -594,6 +705,10 @@ function TabHome ({ record, goTo }) {
             )
           })}
         </div>
+        {/* The management row sits BELOW the eight task cards, never above
+            them. A patient opens this app with an errand; the errand gets
+            the top of the screen. */}
+        <LeaderBand />
       </div>
     </div>
   )

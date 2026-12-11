@@ -399,6 +399,106 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 .linkcard .go { font-size: 13px; font-weight: 800; color: var(--brand); margin-top: 6px; }
 .linkcard.unconfirmed .nm { color: var(--ink-soft); font-weight: 600; }
 
+/* ---------- the management row, at the foot of the home screen ----------
+   Modelled on the school-homepage carousel. Every colour comes from --lead*,
+   set inline per person, so the band changes with whoever is centred and no
+   rule here has to know their names. Nothing animates on load and nothing
+   advances on its own. */
+.leadband { margin-top: 14px; border-radius: 16px; overflow: hidden; background: var(--card); }
+.leadtop {
+  position: relative; overflow: hidden; padding: 13px 0 0;
+  background:
+    radial-gradient(120% 86% at 50% -14%, var(--lead-soft) 0%, transparent 64%),
+    linear-gradient(180deg, var(--lead) 0%, var(--lead-deep) 100%);
+  transition: background 560ms cubic-bezier(.22, .61, .36, 1);
+}
+.leadeyebrow {
+  margin: 0 14px 1px; text-align: center; color: #fff; opacity: .86;
+  font-size: 10px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase;
+}
+.leadtitle { margin: 0 14px 4px; text-align: center; color: #fff; font-size: 19px;
+  font-weight: 800; line-height: 1.2; }
+/* The building outline, behind one person only. */
+.leadvector { position: absolute; left: 50%; top: 66px; transform: translateX(-50%);
+  width: min(420px, 100%); opacity: 0; transition: opacity 520ms ease; pointer-events: none; }
+.leadvector.on { opacity: .24; }
+
+.leadstage { position: relative; height: 290px; touch-action: pan-y; }
+/* A white sticker edge drawn round whatever shape the cut-out gives, which
+   is why the photograph has to arrive with its background already removed. */
+.leadface {
+  position: absolute; left: 50%; bottom: 32px; width: 122px; padding: 0; border: 0;
+  background: none; cursor: pointer; transform-origin: 50% 100%;
+  transition: transform 520ms cubic-bezier(.22, .61, .36, 1), opacity 420ms ease;
+}
+.leadface img {
+  width: 100%; display: block;
+  filter: drop-shadow(0 0 2.5px #fff) drop-shadow(0 0 2.5px #fff)
+          drop-shadow(0 6px 10px rgba(0, 0, 0, .28));
+}
+.leadface[data-off="0"]  { transform: translateX(-50%) scale(1); z-index: 6; opacity: 1; }
+.leadface[data-off="-1"] { transform: translateX(-128%) scale(.78) translateY(9%); z-index: 5; opacity: .97; }
+.leadface[data-off="1"]  { transform: translateX(28%) scale(.78) translateY(9%); z-index: 5; opacity: .97; }
+.leadface[data-off="-2"] { transform: translateX(-196%) scale(.6) translateY(17%); z-index: 4; opacity: .9; }
+.leadface[data-off="2"]  { transform: translateX(96%) scale(.6) translateY(17%); z-index: 4; opacity: .9; }
+.leadface[data-off="far"] { transform: translateX(-50%) scale(.4) translateY(24%);
+  z-index: 1; opacity: 0; pointer-events: none; }
+
+.leadplate {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 9;
+  min-width: 178px; max-width: 86%; padding: 7px 16px; text-align: center;
+  background: var(--card); border-radius: 13px; box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.leadplate .nm { font-size: 14.5px; font-weight: 800; line-height: 1.15; }
+.leadplate .rl { font-size: 11.5px; font-weight: 700; color: var(--lead); }
+
+/* The glass tab bar. Scrolls rather than wraps: a wrapped row of five would
+   take a third of the band before anybody is visible. */
+.leadtabs {
+  position: relative; z-index: 10; margin: 12px 10px 13px; padding: 4px; display: flex; gap: 2px;
+  background: rgba(255, 255, 255, .26); border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 999px; overflow-x: auto; scrollbar-width: none;
+  backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .65);
+}
+.leadtabs::-webkit-scrollbar { display: none; }
+.leadtabs button {
+  flex: 1 0 auto; white-space: nowrap; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 11px; font-weight: 700; color: #fff;
+  padding: 8px 10px; border-radius: 999px; transition: background 300ms ease, color 300ms ease;
+}
+.leadtabs button[aria-selected="true"] { background: #fff; color: var(--lead); }
+/* On a narrow phone five tabs only fit if they give up a little padding. The
+   row still scrolls past that, which is what a sixth entry or a long label
+   needs, but it should not scroll before it has to. */
+@media (max-width: 420px) {
+  .leadtabs { margin-left: 7px; margin-right: 7px; }
+  .leadtabs button { font-size: 10px; padding: 8px 7px; }
+}
+
+/* Arrows and a count, because a swipe is unreachable by keyboard and five
+   dots are not countable. */
+.leadnav { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 11px 0; }
+.leadnav button {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--card); color: var(--lead); font-size: 16px; cursor: pointer;
+  display: grid; place-items: center;
+}
+.leadnav button:disabled { opacity: .38; cursor: default; }
+.leadnav .n { min-width: 52px; text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+
+.leadfoot { padding: 13px 15px 15px; background: var(--lead-soft); transition: background 560ms ease; }
+.leadfoot .k { margin: 0; font-size: 10px; font-weight: 700; color: var(--lead);
+  letter-spacing: .05em; text-transform: uppercase; }
+.leadfoot .v { margin: 3px 0 0; font-size: 15px; font-weight: 800; line-height: 1.25; }
+
+/* Somebody who has asked their system not to animate gets the same carousel
+   without the travel: it still changes, it just does not slide. */
+@media (prefers-reduced-motion: reduce) {
+  .leadface, .leadtop, .leadfoot, .leadvector { transition-duration: 1ms; }
+}
+
 /* ---------- posters ---------- */
 .postergrid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
