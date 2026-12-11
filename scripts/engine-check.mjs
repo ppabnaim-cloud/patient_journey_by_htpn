@@ -7,7 +7,7 @@ import { reviewRecord, summarise } from '../src/engine/review.js'
 import { DEPARTMENTS, DEPARTMENTS_WCC, CAMPUSES, DEPT_GROUPS, groupedDepartments } from '../src/data/wayfinding.js'
 import { readFileSync } from 'node:fs'
 import { readMedSheet, durationOf, durationLabel, normaliseFreq, readDate, MED_COLUMNS, expiryState, MED_STATUS } from '../src/engine/medsheet.js'
-import { LEADERS, openingIndex, slotOf } from '../src/data/leaders.js'
+import { SHOWCASE, openingIndex, slotOf } from '../src/data/showcase.js'
 
 const line = (s='') => console.log(s)
 const cite = id => SRC[id].full.en
@@ -245,42 +245,52 @@ check('both site tabs count locations, and nothing else',
   badges.join(' '), 'main=DEPARTMENTS.length wcc=DEPARTMENTS_WCC.length')
 check('the WCC tab shows its six locations', DEPARTMENTS_WCC.length, 6)
 
-/* ---- the management row at the foot of the home screen ---------------- */
-line('\n--- the management row ---')
-/* Empty is a valid, shipped state: the band returns null and the home screen
-   is untouched. These checks bite the moment HTPN supplies the photographs,
-   which is when a half-filled entry would otherwise reach a patient. */
-check('a leader without a photograph is not shippable',
-  LEADERS.filter(p => !p.photo).map(p => p.id).join(', '), '')
-check('every leader has a name', LEADERS.filter(p => !p.name).map(p => p.id).join(', '), '')
-check('every leader has a role in both languages',
-  LEADERS.filter(p => !p.role?.en || !p.role?.ms).map(p => p.id).join(', '), '')
-check('every leader has a tab label in both languages',
-  LEADERS.filter(p => !p.tab?.en || !p.tab?.ms).map(p => p.id).join(', '), '')
-check('every leader has all three theme colours',
-  LEADERS.filter(p => !p.theme?.base || !p.theme?.soft || !p.theme?.deep).map(p => p.id).join(', '), '')
-/* Two people in the same colour makes the band stop telling you who moved. */
-const bases = LEADERS.map(p => p.theme?.base)
-check('no two leaders share a colour',
+/* ---- the showcase band at the foot of the home screen ----------------- */
+line('\n--- the showcase band ---')
+/* Empty is a valid, shipped state: the band returns null and the home
+   screen is untouched. These checks bite the moment HTPN supplies the
+   photographs, which is when a half-filled entry would otherwise reach a
+   patient. */
+check('a card without a photograph is not shippable',
+  SHOWCASE.filter(p => !p.photo).map(p => p.id).join(', '), '')
+check('every card is named in both languages',
+  SHOWCASE.filter(p => !p.name?.en || !p.name?.ms).map(p => p.id).join(', '), '')
+check('every card has a tab label in both languages',
+  SHOWCASE.filter(p => !p.tab?.en || !p.tab?.ms).map(p => p.id).join(', '), '')
+/* A line is optional, but half of one is not: a card that is named in one
+   language and described in the other reads as broken. */
+check('a line, where given, is given in both languages',
+  SHOWCASE.filter(p => p.line && (!p.line.en || !p.line.ms)).map(p => p.id).join(', '), '')
+check('every card has both theme colours',
+  SHOWCASE.filter(p => !p.theme?.base || !p.theme?.deep).map(p => p.id).join(', '), '')
+const bases = SHOWCASE.map(p => p.theme?.base)
+check('no two cards share a colour',
   [...new Set(bases.filter((c, i) => bases.indexOf(c) !== i))].join(', '), '')
-/* The hospital's artwork stands behind one post, not several. */
-check('at most one leader carries the building', LEADERS.filter(p => p.building).length <= 1, true)
-check('the band opens on the middle of the row', LEADERS.length ? openingIndex() : 0,
-  LEADERS.length ? Math.floor((LEADERS.length - 1) / 2) : 0)
+/* goTo is what stops the band being decoration, so a typo in one must fail
+   the build rather than render a card that does nothing when tapped. */
+const tabIds = [...appSrc.matchAll(/\{ id: '([a-z]+)', label: T\.tab_/g)].map(m => m[1])
+check('the tab ids were found to check goTo against', tabIds.length > 0, true)
+check('every goTo names a real tab',
+  SHOWCASE.filter(p => p.goTo && !tabIds.includes(p.goTo)).map(p => p.id + '->' + p.goTo).join(', '), '')
+check('the band opens on the middle of the row', openingIndex(),
+  SHOWCASE.length ? Math.floor((SHOWCASE.length - 1) / 2) : 0)
 check('a card more than two from centre is off-stage', slotOf(0, 3), 'far')
 check('a card two from centre is drawn', slotOf(0, 2), '-2')
 /* THE THREE RULES THE BAND IS BUILT ON, asserted against the source because
    each one is a sentence somebody could delete without failing a build. */
-const leadSrc = appSrc.slice(appSrc.indexOf('function LeaderBand'), appSrc.indexOf('function TabHome'))
+const bandSrc = appSrc.slice(appSrc.indexOf('function ShowcaseBand'), appSrc.indexOf('function TabHome'))
 check('the band never advances on its own',
-  /setInterval|setTimeout|requestAnimationFrame/.test(leadSrc), false)
-check('the band offers arrows, not swipe alone', /leadnav/.test(leadSrc), true)
-check('the band states the position as a count', /\{at \+ 1\} \/ \{LEADERS\.length\}/.test(leadSrc), true)
+  /setInterval|setTimeout|requestAnimationFrame/.test(bandSrc), false)
+check('the band offers arrows, not swipe alone', /shownav/.test(bandSrc), true)
+check('the band states the position as a count',
+  /\{at \+ 1\} \/ \{SHOWCASE\.length\}/.test(bandSrc), true)
+/* A card promises "Open this" only where it opens something. */
+check('the open affordance is conditional on goTo', /here\.goTo \?/.test(bandSrc), true)
 /* Below the eight task cards, never above them: a patient opens this app
    with an errand, and the errand gets the top of the screen. */
 const home = appSrc.slice(appSrc.indexOf('function TabHome'))
 check('the band sits below the task cards',
-  home.indexOf('hubgrid') < home.indexOf('<LeaderBand />') && home.indexOf('<LeaderBand />') > -1, true)
+  home.indexOf('hubgrid') < home.indexOf('<ShowcaseBand') && home.indexOf('<ShowcaseBand') > -1, true)
 
 /* The medicines sheet: what the device can read off a label, and what it
    must refuse to guess at. */

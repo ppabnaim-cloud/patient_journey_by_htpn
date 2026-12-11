@@ -399,104 +399,110 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 .linkcard .go { font-size: 13px; font-weight: 800; color: var(--brand); margin-top: 6px; }
 .linkcard.unconfirmed .nm { color: var(--ink-soft); font-weight: 600; }
 
-/* ---------- the management row, at the foot of the home screen ----------
-   Modelled on the school-homepage carousel. Every colour comes from --lead*,
-   set inline per person, so the band changes with whoever is centred and no
-   rule here has to know their names. Nothing animates on load and nothing
+/* ---------- the showcase band, at the foot of the home screen ----------
+   Upright photographs of the hospital, its departments and its facilities,
+   fanned around a centred one. Every colour comes from --show, set inline
+   per card, so the band changes with whatever is centre-stage and no rule
+   here has to know the places by name. Nothing animates on load and nothing
    advances on its own. */
-.leadband { margin-top: 14px; border-radius: 16px; overflow: hidden; background: var(--card); }
-.leadtop {
+.showband { margin-top: 14px; border-radius: 16px; overflow: hidden; background: var(--card);
+  border: 1px solid var(--line); }
+.showtop {
   position: relative; overflow: hidden; padding: 13px 0 0;
-  background:
-    radial-gradient(120% 86% at 50% -14%, var(--lead-soft) 0%, transparent 64%),
-    linear-gradient(180deg, var(--lead) 0%, var(--lead-deep) 100%);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--show) 88%, #fff) 0%, var(--show) 34%, var(--show-deep) 100%);
   transition: background 560ms cubic-bezier(.22, .61, .36, 1);
 }
-.leadeyebrow {
-  margin: 0 14px 1px; text-align: center; color: #fff; opacity: .86;
+.showeyebrow {
+  margin: 0 14px 1px; text-align: center; color: #fff; opacity: .84;
   font-size: 10px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase;
 }
-.leadtitle { margin: 0 14px 4px; text-align: center; color: #fff; font-size: 19px;
-  font-weight: 800; line-height: 1.2; }
-/* The building outline, behind one person only. */
-.leadvector { position: absolute; left: 50%; top: 66px; transform: translateX(-50%);
-  width: min(420px, 100%); opacity: 0; transition: opacity 520ms ease; pointer-events: none; }
-.leadvector.on { opacity: .24; }
+.showtitle { margin: 0 14px 10px; text-align: center; color: #fff; font-size: 18px;
+  font-weight: 800; line-height: 1.22; }
 
-.leadstage { position: relative; height: 290px; touch-action: pan-y; }
-/* A white sticker edge drawn round whatever shape the cut-out gives, which
-   is why the photograph has to arrive with its background already removed. */
-.leadface {
-  position: absolute; left: 50%; bottom: 32px; width: 122px; padding: 0; border: 0;
-  background: none; cursor: pointer; transform-origin: 50% 100%;
+.showstage { position: relative; height: 300px; touch-action: pan-y; }
+/* A framed photograph, not a cut-out: 3 by 4 upright, cropped to fill, with
+   a white edge so it reads as one card against the next. A landscape shot
+   dropped in here loses its left and right, which is why the data file asks
+   for the crop up front. */
+.showcard {
+  position: absolute; left: 50%; bottom: 44px; width: 168px; padding: 0;
+  border: 0; background: none; cursor: pointer; transform-origin: 50% 100%;
+  border-radius: 15px; overflow: hidden;
+  box-shadow: 0 0 0 3px #fff, 0 12px 26px rgba(0, 0, 0, .34);
   transition: transform 520ms cubic-bezier(.22, .61, .36, 1), opacity 420ms ease;
 }
-.leadface img {
-  width: 100%; display: block;
-  filter: drop-shadow(0 0 2.5px #fff) drop-shadow(0 0 2.5px #fff)
-          drop-shadow(0 6px 10px rgba(0, 0, 0, .28));
-}
-.leadface[data-off="0"]  { transform: translateX(-50%) scale(1); z-index: 6; opacity: 1; }
-.leadface[data-off="-1"] { transform: translateX(-128%) scale(.78) translateY(9%); z-index: 5; opacity: .97; }
-.leadface[data-off="1"]  { transform: translateX(28%) scale(.78) translateY(9%); z-index: 5; opacity: .97; }
-.leadface[data-off="-2"] { transform: translateX(-196%) scale(.6) translateY(17%); z-index: 4; opacity: .9; }
-.leadface[data-off="2"]  { transform: translateX(96%) scale(.6) translateY(17%); z-index: 4; opacity: .9; }
-.leadface[data-off="far"] { transform: translateX(-50%) scale(.4) translateY(24%);
+.showcard img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
+  background: color-mix(in srgb, var(--show) 22%, #000); }
+.showcard[data-off="0"]  { transform: translateX(-50%) scale(1); z-index: 6; opacity: 1; }
+.showcard[data-off="-1"] { transform: translateX(-118%) scale(.74) translateY(6%); z-index: 5; opacity: .94; }
+.showcard[data-off="1"]  { transform: translateX(18%) scale(.74) translateY(6%); z-index: 5; opacity: .94; }
+.showcard[data-off="-2"] { transform: translateX(-176%) scale(.56) translateY(13%); z-index: 4; opacity: .82; }
+.showcard[data-off="2"]  { transform: translateX(76%) scale(.56) translateY(13%); z-index: 4; opacity: .82; }
+.showcard[data-off="far"] { transform: translateX(-50%) scale(.4) translateY(20%);
   z-index: 1; opacity: 0; pointer-events: none; }
 
-.leadplate {
+/* The name plate sits across the foot of the centred card, the way the
+   pattern it is modelled on puts it across the person. */
+.showplate {
   position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 9;
-  min-width: 178px; max-width: 86%; padding: 7px 16px; text-align: center;
-  background: var(--card); border-radius: 13px; box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
+  min-width: 200px; max-width: 88%; padding: 8px 15px; text-align: center;
+  background: var(--card); border-radius: 13px; box-shadow: 0 8px 20px rgba(0, 0, 0, .24);
   display: flex; flex-direction: column; gap: 2px;
 }
-.leadplate .nm { font-size: 14.5px; font-weight: 800; line-height: 1.15; }
-.leadplate .rl { font-size: 11.5px; font-weight: 700; color: var(--lead); }
+.showplate .nm { font-size: 14px; font-weight: 800; line-height: 1.2; }
+.showplate .ln { font-size: 11px; font-weight: 600; color: var(--ink-soft); line-height: 1.3; }
+/* Shown only where the card actually opens something. Mixed towards the
+   page's own text colour rather than used neat: that darkens it in daylight
+   and lightens it at night, so a small bold label keeps its contrast in
+   both without the data carrying a second colour. */
+.showplate .op { margin-top: 2px; font-size: 10.5px; font-weight: 800;
+  color: color-mix(in srgb, var(--show) 52%, var(--ink)); letter-spacing: .02em; }
 
-/* The glass tab bar. Scrolls rather than wraps: a wrapped row of five would
-   take a third of the band before anybody is visible. */
-.leadtabs {
+/* The glass tab bar. Scrolls rather than wraps: a wrapped row would take a
+   third of the band before any photograph is visible. */
+.showtabs {
   position: relative; z-index: 10; margin: 12px 10px 13px; padding: 4px; display: flex; gap: 2px;
-  background: rgba(255, 255, 255, .26); border: 1px solid rgba(255, 255, 255, .5);
+  background: rgba(255, 255, 255, .24); border: 1px solid rgba(255, 255, 255, .46);
   border-radius: 999px; overflow-x: auto; scrollbar-width: none;
   backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .65);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .6);
 }
-.leadtabs::-webkit-scrollbar { display: none; }
-.leadtabs button {
+.showtabs::-webkit-scrollbar { display: none; }
+.showtabs button {
   flex: 1 0 auto; white-space: nowrap; border: 0; background: none; cursor: pointer;
   font: inherit; font-size: 11px; font-weight: 700; color: #fff;
   padding: 8px 10px; border-radius: 999px; transition: background 300ms ease, color 300ms ease;
 }
-.leadtabs button[aria-selected="true"] { background: #fff; color: var(--lead); }
-/* On a narrow phone five tabs only fit if they give up a little padding. The
-   row still scrolls past that, which is what a sixth entry or a long label
-   needs, but it should not scroll before it has to. */
+.showtabs button[aria-selected="true"] { background: #fff; color: var(--show); }
+/* On a narrow phone the tabs only fit if they give up a little padding. The
+   row still scrolls past that, which a sixth entry or a long name needs,
+   but it should not scroll before it has to. */
 @media (max-width: 420px) {
-  .leadtabs { margin-left: 7px; margin-right: 7px; }
-  .leadtabs button { font-size: 10px; padding: 8px 7px; }
+  .showtabs { margin-left: 7px; margin-right: 7px; }
+  .showtabs button { font-size: 10px; padding: 8px 7px; }
 }
 
 /* Arrows and a count, because a swipe is unreachable by keyboard and five
-   dots are not countable. */
-.leadnav { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 11px 0; }
-.leadnav button {
+   dots are not countable. The strip is mixed from the card's colour into
+   the card's own background, so it is a pale tint in daylight and a dark
+   one at night without the data carrying a second value. */
+.shownav { display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 11px 0; background: color-mix(in srgb, var(--show) 9%, var(--card));
+  transition: background 560ms ease; }
+.shownav button {
   width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--card); color: var(--lead); font-size: 16px; cursor: pointer;
-  display: grid; place-items: center;
+  background: var(--card); color: color-mix(in srgb, var(--show) 58%, var(--ink));
+  font-size: 16px; cursor: pointer; display: grid; place-items: center;
 }
-.leadnav button:disabled { opacity: .38; cursor: default; }
-.leadnav .n { min-width: 52px; text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
-
-.leadfoot { padding: 13px 15px 15px; background: var(--lead-soft); transition: background 560ms ease; }
-.leadfoot .k { margin: 0; font-size: 10px; font-weight: 700; color: var(--lead);
-  letter-spacing: .05em; text-transform: uppercase; }
-.leadfoot .v { margin: 3px 0 0; font-size: 15px; font-weight: 800; line-height: 1.25; }
+.shownav button:disabled { opacity: .38; cursor: default; }
+.shownav .n { min-width: 52px; text-align: center; font-size: 12px; font-weight: 700;
+  color: var(--ink-soft); }
 
 /* Somebody who has asked their system not to animate gets the same carousel
    without the travel: it still changes, it just does not slide. */
 @media (prefers-reduced-motion: reduce) {
-  .leadface, .leadtop, .leadfoot, .leadvector { transition-duration: 1ms; }
+  .showcard, .showtop, .shownav { transition-duration: 1ms; }
 }
 
 /* ---------- posters ---------- */
