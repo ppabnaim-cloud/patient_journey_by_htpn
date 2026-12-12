@@ -163,14 +163,29 @@ export const SHOWCASE = [
     theme: { base: '#B33A62', deep: '#7A2240' },
     goTo: 'feedback' },
 
-  /* The Minister of Health at a national fitness campaign. Supplied by HTPN
-     from the Ministry's own account on X. Cut out, like the officers: one
-     standing figure is tall and narrow, so this one rises over the TOP of
-     the card rather than past its sides. */
+  /* THE CAMPAIGN ITSELF, not a photograph of a minister at it. On Dr Naim's
+     instruction of 12 Dec 2026 this card stopped being a picture of one
+     person and became the lockup of the inter-state-health-department
+     walking challenge: CABARAN LANGKAH SIHAT ITU SAYA. The subject lifted
+     off this card is therefore type, and a wordmark is the one subject on
+     the band that MUST break the oval on both sides - a 2.4 : 1 lockup
+     contained inside a 3 : 4 oval would be too small to read.
+
+     The lift was not a luminance key. LANGKAH's dark blue letters measure
+     L = 0.26 against a red ground that runs to L = 0.43, so they are darker
+     than what is behind them; the navy at the top of the banner shares its
+     hue with them. What separates type from ground here is four colour
+     families plus one topological step - a flood fill inwards from the
+     frame's edge, so that anything the background cannot reach is inside a
+     letter and is kept. scratchpad/lkkey.py carries the measurements. */
   { id: 'rakyat',
     photo: 'showcase/rakyat.jpg',
     ground: '#146B5F',
-    pop: { src: 'showcase/pop-rakyat.webp', width: '64%', bottom: '0%' },
+    /* 136%, not the 158% the building and the officers use. The lockup is
+       nearly two and a half times as wide as it is tall, so a few per cent
+       of width costs a lot of overhang; at 136 the oval still reads as a
+       frame above and below the type. */
+    pop: { src: 'showcase/pop-rakyat.webp', width: '136%', bottom: '26%' },
     name: { en: "The public's role", ms: 'Peranan rakyat' },
     line: { en: 'Towards a healthier nation, and a less crowded hospital',
             ms: 'Ke arah negara sihat, dan hospital yang kurang sesak' },
@@ -269,8 +284,25 @@ export const SHOWCASE = [
 
    1. PERMISSION, still one photograph, and the swap did not close it.
       The feedback card's Berita Harian frame was replaced on 12 Dec 2026
-      by HTPN's own video still, so that question is closed. The rakyat
-      card is the Ministry's own photograph, which is a different matter.
+      by HTPN's own video still, so that question is closed.
+
+      The rakyat card no longer carries the Ministry's photograph of the
+      Minister. On 12 Dec 2026 Dr Naim replaced it with the campaign
+      lockup of CABARAN LANGKAH SIHAT ITU SAYA, supplied as a 596 x 335
+      banner from an Instagram post. That removes an identifiable person
+      from the card, which is a gain, but it raises a question of its own
+      and an honest reading is that it is OPEN, not closed. The lockup is
+      a campaign mark, not a photograph: the Agenda Nasional Malaysia
+      Sihat logo and BookDoc's sit at the foot of the banner it came from,
+      and BookDoc is a private company. Reproducing a government
+      campaign's own mark to point patients at that campaign is a normal
+      and friendly use, and no part of this app sells anything, but the
+      hospital should confirm with the campaign's owner before
+      publication, and should ask whether the lockup may be shown without
+      the two foot logos, which is how it is shown here. The source is
+      also only 596 px wide, so the type is soft on a high-density
+      screen; a vector or a large original from the campaign's own
+      organisers would fix both questions at once.
 
       What remains is the WAYFINDING photograph. It was an aerial of
       Hospital Kajang from a commercial directory (databook.com.my); on
@@ -333,7 +365,21 @@ export const SHOWCASE = [
                      the same building printed twice.
         feedback     The two officers, segmented, the gap between them
                      closed, and feathered away at the waist.
-        rakyat       The Minister, segmented and feathered the same way.
+        rakyat       The campaign lockup, which is type rather than a
+                     person and so could not be segmented at all. Four
+                     colour families measured off the banner, then a
+                     flood fill inwards from the frame's edge to keep
+                     what the background cannot reach - which is what
+                     rescues LANGKAH's dark blue letters, who are darker
+                     than the red behind them. The banner's field of
+                     small red dots threw specks that cleared the
+                     brightest threshold, so connected components under
+                     18 quarter-scale pixels are dropped; the thinnest
+                     real stroke, the I of NEGERI, is about 27. Alpha is
+                     stored at quality 50 rather than lossless: thirty
+                     glyph outlines cost more bytes than their colour
+                     does, and the largest error that introduces is 12
+                     of 255, which no eye finds.
         record       Redrawn as two files, ground and motif. The four
                      hospital marks were spread across 102..798 while the
                      motif was painted flat on the card; lifted, that put

@@ -260,6 +260,26 @@ check('every image the band names is actually in public/',
 /* A cut-out only makes sense where there is a subject to lift. */
 check('a cut-out declares where it sits',
   SHOWCASE.filter(p => p.pop && !p.pop.width).map(p => p.id).join(', '), '')
+/* A CUT-OUT WITHOUT AN ALPHA CHANNEL IS NOT A CUT-OUT. It is a rectangle of
+   somebody else's background pasted over the card, and it fails nothing:
+   the file is there, the width is declared, the build is green and the
+   patient sees a photograph with a box on it. Every lift here is made by a
+   script that can be re-run, and a re-run that writes JPEG, or that loses
+   the alpha because a flatten crept in, is the realistic way this breaks.
+   WebP carries alpha either as an extended file whose flag byte has 0x10
+   set, or as a lossless VP8L whose 29th bit says so; SVG is transparent by
+   construction and is exempt. */
+const hasAlpha = (file) => {
+  if (file.endsWith('.svg')) return true
+  const b = readFileSync(new URL('../public/' + file, import.meta.url))
+  if (b.toString('latin1', 0, 4) !== 'RIFF') return false
+  const chunk = b.toString('latin1', 12, 16)
+  if (chunk === 'VP8X') return (b[20] & 0x10) !== 0
+  if (chunk === 'VP8L') return (b[24] & 0x10) !== 0
+  return false
+}
+check('every cut-out can actually be seen through',
+  SHOWCASE.filter(p => p.pop && !hasAlpha(p.pop.src)).map(p => p.id).join(', '), '')
 check('a card without a photograph is not shippable',
   SHOWCASE.filter(p => !p.photo).map(p => p.id).join(', '), '')
 check('every card is named in both languages',
