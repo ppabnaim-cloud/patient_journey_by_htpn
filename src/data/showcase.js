@@ -106,19 +106,26 @@ export const SHOWCASE = [
      photograph of the renaming — which removes one of the two copyright
      questions at the foot of this file, since this one is the hospital's.
 
-     ONE OFFICER, NOT TWO, and that is forced rather than chosen. The frame
-     is 16:9 and the card is 3:4, so the widest upright box it can yield is
-     540 of its 1280 pixels; the two men are about 550 apart, so no 3:4 crop
-     holds both faces. Letterboxing the whole frame was tried and shrank
-     them to nothing between two blurred bands. The officer on the left was
-     taken for the cleaner background and the larger gesture; the officer on
-     the right is one crop away if he is wanted instead.
+     BOTH OFFICERS, on Dr Naim's decision of 12 Dec 2026. No 3:4 crop can
+     hold both — the frame is 16:9, the widest upright box it yields is 540
+     of its 1280 pixels, and the two men are about 550 apart — so the frame
+     is cropped tight around the pair and set as a BAND on a flat ground,
+     which is the only way both fit. The band can only ever be 44% of the
+     card's height; that is arithmetic, not a choice. Two other grounds were
+     tried, a blur of the photograph and a darkened blur, and both read as
+     muddy; flat reads as deliberate.
 
-     The crop also stops above y=612 to leave out the burned-in subtitle,
-     "Kami berbangga..", which would otherwise sit on the card in one
-     language only. */
+     `ground` IS THE COLOUR BAKED INTO THE FILE above and below the band.
+     It has to equal `theme.base` or the card shows a rectangle of last
+     month's colour, and the engine check fails the build if the two drift
+     apart — the sort of thing nobody notices until a patient does.
+
+     The crop stops above y=612 to leave out the burned-in subtitle, "Kami
+     berbangga..", which would otherwise sit on the card in one language
+     only. */
   { id: 'feedback',
     photo: 'showcase/feedback.jpg',
+    ground: '#B33A62',
     name: { en: 'Feedback & appreciation', ms: 'Maklum balas & penghargaan' },
     line: { en: 'Thank the team, or tell us what to fix',
             ms: 'Hargai pasukan kami, atau beritahu apa perlu diperbaiki' },

@@ -261,6 +261,12 @@ check('every card has a tab label in both languages',
    language and described in the other reads as broken. */
 check('a line, where given, is given in both languages',
   SHOWCASE.filter(p => p.line && (!p.line.en || !p.line.ms)).map(p => p.id).join(', '), '')
+/* A card whose image has a ground baked into it declares that colour, so a
+   later change to theme.base cannot leave a rectangle of the old one
+   sitting in the picture. */
+check('a baked-in ground matches the card it is baked for',
+  SHOWCASE.filter(p => p.ground && p.ground.toLowerCase() !== p.theme?.base?.toLowerCase())
+    .map(p => `${p.id} ${p.ground} vs ${p.theme?.base}`).join(', '), '')
 check('every card has both theme colours',
   SHOWCASE.filter(p => !p.theme?.base || !p.theme?.deep).map(p => p.id).join(', '), '')
 const bases = SHOWCASE.map(p => p.theme?.base)
