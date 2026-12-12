@@ -40,6 +40,20 @@
               gradient. The strip beneath is mixed from `base` at render, so
               it is light in daylight and dark at night without a second
               value. Give each entry its own `base`.
+   - `pop`    OPTIONAL. A cut-out of the card's subject, lifted off its
+              background, drawn ON TOP of the card and free of its edges, so
+              a person stands in front of the frame rather than inside it.
+              `src` is the file, `width` how wide it is as a percentage of
+              the card, `bottom` how far it sits above or below the card's
+              foot. Only the CENTRED card shows one: at 32 and 42 degrees of
+              rotation a flat cut-out reads as a sticker lying on its side.
+              PEOPLE ARE CUT OUT; PLACES ARE PHOTOGRAPHED. A building, a
+              poster or a logo has no subject to lift, and faking one would
+              be worse than leaving the card as it is.
+   - `ground` OPTIONAL. The colour baked into `photo`. It must equal
+              `theme.base`, and the engine check fails the build if it does
+              not, so a later change of colour cannot leave a rectangle of
+              the old one sitting in the picture.
    - `goTo`   OPTIONAL, and what stops this band being decoration: the id of
               the tab the centred card opens when tapped — 'wayfinding',
               'iqms', 'myubat', 'record', 'appointments', 'feedback',
@@ -106,26 +120,27 @@ export const SHOWCASE = [
      photograph of the renaming — which removes one of the two copyright
      questions at the foot of this file, since this one is the hospital's.
 
-     BOTH OFFICERS, on Dr Naim's decision of 12 Dec 2026. No 3:4 crop can
-     hold both — the frame is 16:9, the widest upright box it yields is 540
-     of its 1280 pixels, and the two men are about 550 apart — so the frame
-     is cropped tight around the pair and set as a BAND on a flat ground,
-     which is the only way both fit. The band can only ever be 44% of the
-     card's height; that is arithmetic, not a choice. Two other grounds were
-     tried, a blur of the photograph and a darkened blur, and both read as
-     muddy; flat reads as deliberate.
+     CUT OUT, NOT CROPPED, which is what finally lets both officers onto the
+     card. No 3:4 crop can hold both — the frame is 16:9, the widest upright
+     box it yields is 540 of its 1280 pixels, and the men are about 550
+     apart — and a band of the pair on a flat ground could only ever be 44%
+     of the card's height. Lifted off their background they are free of that
+     arithmetic: they stand ON the card rather than inside it, overflowing
+     both of its sides, and `photo` is the ground they stand on.
 
-     `ground` IS THE COLOUR BAKED INTO THE FILE above and below the band.
-     It has to equal `theme.base` or the card shows a rectangle of last
-     month's colour, and the engine check fails the build if the two drift
-     apart — the sort of thing nobody notices until a patient does.
-
-     The crop stops above y=612 to leave out the burned-in subtitle, "Kami
-     berbangga..", which would otherwise sit on the card in one language
-     only. */
+     The cut-out was made from the band crop, which stops above y=612, so
+     the burned-in subtitle "Kami berbangga.." cannot survive into it — it
+     would otherwise sit on the card in one language only. */
   { id: 'feedback',
     photo: 'showcase/feedback.jpg',
     ground: '#B33A62',
+    /* Wide, because it is two people side by side: it breaks out of the
+       card's left and right rather than over the top. */
+    /* The cut-out is feathered away over its bottom eighth, so the line
+       where the frame cropped them can never show as a hard edge: on a
+       phone the name plate covers it, on a tablet the plate is shorter
+       and the fade is what the eye gets instead. */
+    pop: { src: 'showcase/pop-feedback.webp', width: '165%', bottom: '13%' },
     name: { en: 'Feedback & appreciation', ms: 'Maklum balas & penghargaan' },
     line: { en: 'Thank the team, or tell us what to fix',
             ms: 'Hargai pasukan kami, atau beritahu apa perlu diperbaiki' },
@@ -134,9 +149,13 @@ export const SHOWCASE = [
     goTo: 'feedback' },
 
   /* The Minister of Health at a national fitness campaign. Supplied by HTPN
-     from the Ministry's own account on X. */
+     from the Ministry's own account on X. Cut out, like the officers: one
+     standing figure is tall and narrow, so this one rises over the TOP of
+     the card rather than past its sides. */
   { id: 'rakyat',
     photo: 'showcase/rakyat.jpg',
+    ground: '#146B5F',
+    pop: { src: 'showcase/pop-rakyat.webp', width: '64%', bottom: '0%' },
     name: { en: "The public's role", ms: 'Peranan rakyat' },
     line: { en: 'Towards a healthier nation, and a less crowded hospital',
             ms: 'Ke arah negara sihat, dan hospital yang kurang sesak' },
@@ -246,6 +265,44 @@ export const SHOWCASE = [
       48 between any two that are neighbours). The arithmetic is in
       scripts/engine-check.mjs, which now fails the build on a near-twin
       rather than only on an exact repeat.
+
+   4. DEPTH, AND WHAT IT CAN AND CANNOT BE APPLIED TO. Dr Naim asked for
+      the carousel to read as 3D, and for the subjects to come alive, on
+      12 Dec 2026. Two separate things were built for that.
+
+      The TILT is on all seven. The stage is a real 3D space (1100px of
+      perspective), so the cards either side turn away from the viewer
+      instead of merely shrinking. Nothing here is per-card and nothing
+      can fall out of step with the data.
+
+      The CUT-OUT is on two, and only two: feedback and rakyat. It lifts
+      the subject off the photograph so that the person stands in front
+      of the card's frame rather than inside it, which is what makes a
+      card look alive rather than merely tilted. It needs a subject that
+      can be lifted, and five of the seven have none:
+
+        wayfinding   an aerial of the hospital. A building seen from the
+                     air has no figure to lift; cutting the roofline out
+                     would leave a shape nobody reads as a hospital.
+        iqms         a crop of HTPN's own queue poster. The poster IS the
+                     picture; there is nothing behind it to stand out of.
+        myubat       the real mark, as supplied. It arrived with its drop
+                     shadow baked onto a purple ground, so a segmentation
+                     of it keeps a purple fringe and eats into the M and
+                     the y. It was tried and thrown away rather than
+                     shipped. A clean mark on transparency, which HTPN's
+                     pharmacy would hold, would make this card work; the
+                     ask for one is in note (2) above.
+        record       drawn, on purpose, and should stay drawn.
+        appointments drawn, and a stand-in until a photograph arrives.
+                     Whatever photograph that is will decide whether this
+                     card can carry a cut-out.
+
+      So the honest position is: tilt everywhere, cut-outs where there is
+      a person. Lifting a motif off the two drawn cards was tried and
+      dropped — a drawn icon breaking its own frame reads as a mistake,
+      not as depth, and it would have meant redrawing both compositions
+      so the lines still reached the part that had moved.
    ------------------------------------------------------------------------ */
 
 /* The band's own wording. Shown only when SHOWCASE has entries. */

@@ -5,7 +5,7 @@ import { calcBMI, classifyBMI, classifyWaist, classifyBP } from '../src/engine/a
 import { classifyResult } from '../src/engine/labs.js'
 import { reviewRecord, summarise } from '../src/engine/review.js'
 import { DEPARTMENTS, DEPARTMENTS_WCC, CAMPUSES, DEPT_GROUPS, groupedDepartments } from '../src/data/wayfinding.js'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { readMedSheet, durationOf, durationLabel, normaliseFreq, readDate, MED_COLUMNS, expiryState, MED_STATUS } from '../src/engine/medsheet.js'
 import { SHOWCASE, openingIndex, slotOf } from '../src/data/showcase.js'
 
@@ -251,6 +251,15 @@ line('\n--- the showcase band ---')
    screen is untouched. These checks bite the moment HTPN supplies the
    photographs, which is when a half-filled entry would otherwise reach a
    patient. */
+/* EVERY FILE THE DATA NAMES MUST EXIST. A typo in a path renders a broken
+   image on a patient's home screen and fails nothing, which is the worst
+   combination there is. */
+const assets = SHOWCASE.flatMap(p => [p.photo, p.pop?.src].filter(Boolean))
+check('every image the band names is actually in public/',
+  assets.filter(f => !existsSync(new URL('../public/' + f, import.meta.url))).join(', '), '')
+/* A cut-out only makes sense where there is a subject to lift. */
+check('a cut-out declares where it sits',
+  SHOWCASE.filter(p => p.pop && !p.pop.width).map(p => p.id).join(', '), '')
 check('a card without a photograph is not shippable',
   SHOWCASE.filter(p => !p.photo).map(p => p.id).join(', '), '')
 check('every card is named in both languages',
@@ -359,6 +368,41 @@ check('the count is keyed by tab id, not by a name no tab has',
 check('the band is given the count', /<ShowcaseBand goTo=\{goTo\} counts=\{counts\}/.test(home), true)
 check('the count reaches the plate and the tabs',
   /counts\[here\.id\] > 0/.test(bandSrc) && /counts\[p\.id\] > 0/.test(bandSrc), true)
+
+/* THE THREE THINGS THE 3D BAND GOT WRONG THE FIRST TIME, each now a rule.
+
+   1. The name plate has to be a sibling of the stage, not a child of it.
+      .showstage is transform-style: preserve-3d, which puts every child
+      into one shared 3D space, and the centred card stands 40px nearer
+      the viewer than the plate can: inside the stage the card paints over
+      the plate however high the plate's z-index is. The test counts div
+      tags between the stage and the plate: the stage must be CLOSED (one
+      unmatched closing div) before the plate opens. */
+const deckSlice = bandSrc.slice(bandSrc.indexOf('className="showstage"'),
+                                bandSrc.indexOf('<div className="showplate"'))
+const divBalance = (deckSlice.match(/<div/g) || []).length -
+                   (deckSlice.match(/<\/div>/g) || []).length
+check('the name plate is out of the 3D stage', divBalance, -1)
+check('the flat deck that holds them both is still there',
+  /className="showdeck"/.test(bandSrc), true)
+
+/* 2. .showcard img crops every image on the card to the card's own 3 / 4.
+      A cut-out must opt out of that or it is stretched and its subject's
+      head is cropped off — which is exactly what happened: 165% of a
+      198px card became a 454px-tall image inside a 264px card. */
+const css = readFileSync(new URL('../src/styles.js', import.meta.url), 'utf8')
+const popRule = css.slice(css.indexOf('.showcard img.pop {'),
+                          css.indexOf('.showcard[data-off="0"] img.pop'))
+check('the cut-out keeps its own shape, not the card\'s 3 / 4',
+  /aspect-ratio:\s*auto/.test(popRule) && /height:\s*auto/.test(popRule), true)
+
+/* 3. WCAG 2.2.2. Renaming the selector to img.pop raised its specificity
+      above the reduced-motion rule, which went on naming .pop and silently
+      stopped applying. */
+const rm = css.slice(css.indexOf('prefers-reduced-motion'))
+check('reduced motion still reaches the cut-out',
+  /\.showcard img\.pop \{ transition-duration/.test(rm.slice(0, 400)) ||
+  /img\.pop/.test(rm.slice(0, 400)), true)
 
 /* The medicines sheet: what the device can read off a label, and what it
    must refuse to guess at. */

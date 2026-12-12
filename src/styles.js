@@ -426,18 +426,35 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 .showtitle { margin: 0 14px 10px; text-align: center; color: #fff; font-size: 18px;
   font-weight: 800; line-height: 1.22; }
 
-.showstage { position: relative; height: 300px; touch-action: pan-y; }
-/* A framed photograph, not a cut-out: 3 by 4 upright, cropped to fill, with
-   a white edge so it reads as one card against the next. A landscape shot
-   dropped in here loses its left and right, which is why the data file asks
-   for the crop up front. */
+/* REAL DEPTH, not a flat fan. The stage is a 3D space, so the cards to
+   either side turn away from the viewer instead of merely shrinking, the
+   way a rack of album covers does. 1100px of perspective is shallow enough
+   to read as depth on a 390px phone without the far cards keystoning into
+   nonsense. preserve-3d has to be on the stage or the children are
+   flattened back into the plane before the rotation is applied. */
+/* THE DECK is the plain, flat box that holds both the 3D stage and the
+   name plate. The plate cannot live inside the stage: preserve-3d puts
+   every child into one shared 3D space, so the centred card's 40px of
+   translateZ puts it physically nearer the viewer and it paints over the
+   plate however high the plate's z-index is. Out here the ordering is the
+   ordinary flat kind again, and the plate is not scaled by the
+   perspective either. The swipe listens on the deck rather than the stage
+   so that a swipe begun on the plate still counts. */
+.showdeck { position: relative; }
+.showstage { position: relative; height: 300px; touch-action: pan-y;
+  perspective: 1100px; perspective-origin: 50% 46%; transform-style: preserve-3d; }
 .showcard {
   position: absolute; left: 50%; bottom: 44px; width: 168px; padding: 0;
   border: 0; background: none; cursor: pointer; transform-origin: 50% 100%;
-  border-radius: 15px; overflow: hidden;
+  border-radius: 15px;
+  transform-style: preserve-3d; backface-visibility: hidden;
   box-shadow: 0 0 0 3px #fff, 0 12px 26px rgba(0, 0, 0, .34);
-  transition: transform 520ms cubic-bezier(.22, .61, .36, 1), opacity 420ms ease;
+  transition: transform 520ms cubic-bezier(.22, .61, .36, 1),
+              box-shadow 520ms cubic-bezier(.22, .61, .36, 1), opacity 420ms ease;
 }
+/* The image carries the rounding now. The card itself cannot clip, because
+   a cut-out has to be free to rise above the card's top edge. */
+.showcard > img { border-radius: 15px; }
 .showcard img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
   background: color-mix(in srgb, var(--show) 22%, #000); }
 /* A logo or a poster is shown whole on the card's own colour rather than
@@ -446,16 +463,49 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
    and for a logo that is usually the words. */
 .showcard[data-fit="contain"] img { object-fit: contain; padding: 14px;
   background: color-mix(in srgb, var(--show) 10%, #fff); }
-.showcard[data-off="0"]  { transform: translateX(-50%) scale(1); z-index: 6; opacity: 1; }
-.showcard[data-off="-1"] { transform: translateX(-118%) scale(.74) translateY(6%); z-index: 5; opacity: .94; }
-.showcard[data-off="1"]  { transform: translateX(18%) scale(.74) translateY(6%); z-index: 5; opacity: .94; }
-.showcard[data-off="-2"] { transform: translateX(-176%) scale(.56) translateY(13%); z-index: 4; opacity: .82; }
-.showcard[data-off="2"]  { transform: translateX(76%) scale(.56) translateY(13%); z-index: 4; opacity: .82; }
-.showcard[data-off="far"] { transform: translateX(-50%) scale(.4) translateY(20%);
+/* The centred card faces you square on and stands forward; the others turn
+   away and fall back. translateZ does the shrinking that scale used to,
+   so a card that is further off is genuinely further away rather than just
+   smaller, and its shadow softens with it. */
+.showcard[data-off="0"] { transform: translateX(-50%) translateZ(40px); z-index: 6; opacity: 1;
+  box-shadow: 0 0 0 3px #fff, 0 22px 42px rgba(0, 0, 0, .46); }
+.showcard[data-off="-1"] { transform: translateX(-126%) translateZ(-110px) translateY(4%) rotateY(32deg);
+  z-index: 5; opacity: .96; }
+.showcard[data-off="1"]  { transform: translateX(26%) translateZ(-110px) translateY(4%) rotateY(-32deg);
+  z-index: 5; opacity: .96; }
+.showcard[data-off="-2"] { transform: translateX(-196%) translateZ(-300px) translateY(9%) rotateY(42deg);
+  z-index: 4; opacity: .84; box-shadow: 0 0 0 3px #fff, 0 8px 16px rgba(0, 0, 0, .28); }
+.showcard[data-off="2"]  { transform: translateX(96%) translateZ(-300px) translateY(9%) rotateY(-42deg);
+  z-index: 4; opacity: .84; box-shadow: 0 0 0 3px #fff, 0 8px 16px rgba(0, 0, 0, .28); }
+.showcard[data-off="far"] { transform: translateX(-50%) translateZ(-620px) translateY(16%);
   z-index: 1; opacity: 0; pointer-events: none; }
 
+/* THE CUT-OUT. Where a card has a subject that can be lifted off its
+   background, it is drawn again on top, free of the card's edges, rising
+   above the top of the frame. That is the whole 3D effect: the card is a
+   window and the person is in front of it, not behind it.
+   It is pointer-events: none so the card underneath still takes the tap,
+   and it is NOT clipped, which is why .showcard gave up overflow: hidden.
+   Only the centred card shows one: at 32 and 42 degrees of rotation a
+   flat cut-out reads as a sticker lying on its side. */
+/* The aspect-ratio reset is the whole of it. .showcard img above crops
+   every image on the card to the card's own 3 / 4, which is right for a
+   photograph filling the frame and wrong for a cut-out: it stretched the
+   pair of officers to 454px tall inside a 264px card and cropped their
+   heads off. A cut-out keeps its own shape, so height follows width and
+   object-fit has nothing left to crop. */
+.showcard img.pop { position: absolute; left: 50%; width: 126%;
+  height: auto; aspect-ratio: auto; object-fit: contain;
+  background: none; padding: 0; border-radius: 0;
+  transform: translateX(-50%); transform-origin: 50% 100%;
+  pointer-events: none; display: block; opacity: 0;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .42));
+  transition: opacity 300ms ease 160ms; }
+.showcard[data-off="0"] img.pop { opacity: 1; }
+
 /* The name plate sits across the foot of the centred card, the way the
-   pattern it is modelled on puts it across the person. */
+   pattern it is modelled on puts it across the person. It is a child of
+   the deck, not of the stage; see the note on .showdeck for why. */
 .showplate {
   position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 9;
   min-width: 200px; max-width: 88%; padding: 8px 15px; text-align: center;
@@ -557,7 +607,7 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .showcard, .showtop, .shownav { transition-duration: 1ms; }
+  .showcard, .showtop, .shownav, .showcard img.pop { transition-duration: 1ms; }
 }
 
 /* ---------- posters ---------- */

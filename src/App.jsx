@@ -588,7 +588,12 @@ function ShowcaseBand ({ goTo, counts = {} }) {
         <p className="showeyebrow">{t(SHOWCASE_SECTION.eyebrow)}</p>
         <h2 className="showtitle">{t(SHOWCASE_SECTION.title)}</h2>
 
-        <div className="showstage"
+        {/* The deck is flat; the stage inside it is a 3D space. The plate
+            has to sit out here, a sibling of the stage, because the stage
+            is transform-style: preserve-3d and the centred card stands
+            40px nearer the viewer than the plate could: inside, the card
+            paints over the plate whatever z-index the plate carries. */}
+        <div className="showdeck"
              onTouchStart={(e) => { touch.current = e.touches[0].clientX }}
              onTouchEnd={(e) => {
                if (touch.current === null) return
@@ -596,6 +601,7 @@ function ShowcaseBand ({ goTo, counts = {} }) {
                if (Math.abs(dx) > 36) to(at + (dx < 0 ? 1 : -1))
                touch.current = null
              }}>
+        <div className="showstage">
           {SHOWCASE.map((p, i) => (
             <button type="button" key={p.id} className="showcard"
                     data-off={slotOf(i, at)}
@@ -609,8 +615,19 @@ function ShowcaseBand ({ goTo, counts = {} }) {
                        its argument that was in the cropped part. */
                     data-fit={p.fit || 'cover'}>
               <img src={p.photo} alt="" loading="lazy" />
+              {/* The cut-out, drawn over the card and free of its edges, so
+                  a person stands in front of the frame rather than inside
+                  it. Placement is per card because a pair of people is wide
+                  and one person is tall: the pair breaks out of the sides,
+                  the single figure over the top. */}
+              {p.pop ? (
+                <img className="pop" src={p.pop.src} alt="" loading="lazy"
+                     style={{ width: p.pop.width, bottom: p.pop.bottom || 0 }} />
+              ) : null}
             </button>
           ))}
+        </div>
+
           <div className="showplate">
             {/* The count the hub grid used to carry. Shown only where there
                 is something to count: an empty record shows nothing rather
