@@ -414,6 +414,16 @@ check('the cut-out is not hidden off-centre',
 /* ...but only the centred card lets its cut-out out of the frame. Without
    this clip, six subjects spill across the one card the patient is looking
    at, which reads as noise rather than as depth. */
+/* Dr Naim asked for the frame behind each subject to be an oval rather
+   than a rounded rectangle, on 12 Dec 2026. It is one radius: the white
+   ring, both shadows and the off-centre clip are all derived from it, so
+   squaring the card again would quietly square all four. */
+const cardStart = css.indexOf('.showcard {')
+const cardRule = css.slice(cardStart, css.indexOf('}', cardStart))
+check('the frame behind the subject is an oval', /border-radius:\s*50%/.test(cardRule), true)
+check('and the picture inside it is cut to the same oval',
+  /\.showcard > img \{ border-radius: 50%; \}/.test(css), true)
+
 check('a card off to the side keeps its cut-out inside its frame',
   /\.showcard:not\(\[data-off="0"\]\)\s*\{[^}]*overflow:\s*hidden/.test(css), true)
 

@@ -180,7 +180,7 @@ export const SHOWCASE = [
     /* Drawn in two files: record.svg is the ground, pop-record.svg the
        sheet and its four hospitals. Split rather than scaled, so nothing
        is ever drawn twice. */
-    pop: { src: 'showcase/pop-record.svg', width: '99%', bottom: '22%' },
+    pop: { src: 'showcase/pop-record.svg', width: '84%', bottom: '22%' },
     name: { en: '1 Patient 1 Record', ms: '1 Pesakit 1 Rekod' },
     line: { en: 'Every hospital you attend, in one record you hold',
             ms: 'Setiap hospital anda hadiri, dalam satu rekod milik anda' },
@@ -194,7 +194,7 @@ export const SHOWCASE = [
      other, and the patient is the only person who can see both. */
   { id: 'appointments',
     photo: 'showcase/appointments.svg',
-    pop: { src: 'showcase/pop-appointments.svg', width: '99%', bottom: '22%' },
+    pop: { src: 'showcase/pop-appointments.svg', width: '80%', bottom: '22%' },
     name: { en: 'Your appointments', ms: 'Temujanji anda' },
     line: { en: 'Several hospitals on one calendar, and the clashes marked',
             ms: 'Beberapa hospital dalam satu kalendar, pertembungan ditanda' },

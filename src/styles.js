@@ -446,7 +446,12 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
 .showcard {
   position: absolute; left: 50%; bottom: 44px; width: 168px; padding: 0;
   border: 0; background: none; cursor: pointer; transform-origin: 50% 100%;
-  border-radius: 15px;
+  /* AN OVAL, not a rounded rectangle, on Dr Naim's instruction of
+     12 Dec 2026. The frame behind each subject is an ellipse of the
+     card's own 3 / 4, which the white ring, the shadows and the
+     off-centre clip all follow because every one of them is derived
+     from this radius rather than stated again. */
+  border-radius: 50%;
   transform-style: preserve-3d; backface-visibility: hidden;
   box-shadow: 0 0 0 3px #fff, 0 12px 26px rgba(0, 0, 0, .34);
   transition: transform 520ms cubic-bezier(.22, .61, .36, 1),
@@ -459,7 +464,7 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
    inside its own frame instead of spilling across the card in front of
    it. Seven subjects loose on one stage is noise, not depth. */
 .showcard:not([data-off="0"]) { overflow: hidden; }
-.showcard > img { border-radius: 15px; }
+.showcard > img { border-radius: 50%; }
 .showcard img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
   background: color-mix(in srgb, var(--show) 22%, #000); }
 /* A logo or a poster is shown whole on the card's own colour rather than
