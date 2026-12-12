@@ -99,19 +99,28 @@ export const SHOWCASE = [
      own colour, and it claims nothing about a place or a person. Where HTPN
      later supplies a photograph, swap `photo` and delete the SVG. */
 
-  /* Hospital Kajang from the air, the Emergency ramp on the left and the
-     signboard on the front of the Main Building. Supplied by HTPN from
-     databook.com.my. The signboard is why this one is the wayfinding card:
-     it is the thing a patient matches against what they can see from the
-     road. */
+  /* HTPN ITSELF from the air, the entrance front with its signboard, the
+     new tower and its fire lane. Supplied by Dr Naim on 12 Dec 2026, from
+     a Facebook post, REPLACING the Hospital Kajang aerial that stood here
+     before — see the note at the foot of this file on what that swap does
+     and does not settle.
+     The change is not cosmetic. The card is called Finding your way in
+     HTPN and it was showing the wrong hospital: the Kajang colonial block
+     is the old site, and a patient arriving at HTPN and matching the card
+     against what they can see from the road would have been looking for a
+     building that is not there. The signboard on this frame reads
+     HOSPITAL TENGKU PERMAISURI NORASHIKIN, which is the thing to match. */
   { id: 'wayfinding',
     photo: 'showcase/wayfinding.jpg',
-    /* The aerial stays on the card but is blurred and dimmed, and the
-       entrance porch is cut out of the SAME frame and laid over it sharp.
-       That is why there is no duplicate to see: the copy underneath is out
-       of focus, so the two read as one photograph with depth rather than
-       as the same building printed twice. */
-    pop: { src: 'showcase/pop-wayfinding.webp', width: '91%', bottom: '16%' },
+    /* The photograph stays on the card, blurred and dimmed, and the
+       building is cut out of the SAME frame and laid over it sharp. That
+       is why there is no duplicate to see: the copy underneath is out of
+       focus, so the two read as one photograph with depth rather than as
+       the same building printed twice.
+       Cut by hand along the roofline. A flood fill from the top of the
+       frame stops at the hazy sunrise horizon rather than at the roof, and
+       the distant tower behind the hospital would have come with it. */
+    pop: { src: 'showcase/pop-wayfinding.webp', width: '158%', bottom: '26%' },
     name: { en: 'Finding your way in HTPN', ms: 'Mencari arah di HTPN' },
     line: { en: 'Two sites, forty locations, each with its own pin',
             ms: 'Dua lokasi utama, empat puluh tempat, setiap satu dengan pinnya' },
@@ -258,15 +267,22 @@ export const SHOWCASE = [
 /* ---------------------------------------------------------------------------
    TWO THINGS TO SETTLE BEFORE THIS GOES TO PATIENTS
 
-   1. PERMISSION, now one photograph rather than two. The feedback card's
-      Berita Harian frame was replaced on 12 Dec 2026 by HTPN's own video
-      still, so that question is closed. What remains is the WAYFINDING
-      photograph, which came from a commercial directory (databook.com.my)
-      and is not the hospital's to publish. The rakyat card is the
-      Ministry's own photograph, which is a different matter. Written
-      permission, or an aerial shot taken by HTPN, belongs in place before
-      publication; a credit line can be added to the card if the licence
-      asks for one.
+   1. PERMISSION, still one photograph, and the swap did not close it.
+      The feedback card's Berita Harian frame was replaced on 12 Dec 2026
+      by HTPN's own video still, so that question is closed. The rakyat
+      card is the Ministry's own photograph, which is a different matter.
+
+      What remains is the WAYFINDING photograph. It was an aerial of
+      Hospital Kajang from a commercial directory (databook.com.my); on
+      12 Dec 2026 Dr Naim replaced it with an aerial of HTPN itself, taken
+      from a Facebook post. That fixes the wrong building, which was the
+      larger problem, but it does NOT fix the permission: a Facebook post
+      celebrating the hospital is not the same as the hospital owning the
+      photograph, and the photographer is not named on the card or known
+      here. Before publication, either confirm HTPN holds or is licensed
+      for this frame, name the photographer if the licence asks for a
+      credit, or replace it with a drone shot of HTPN's own. The hospital
+      almost certainly has one, which would settle this outright.
 
       Note also that the two officers in the feedback photograph are
       identifiable people. The frame is HTPN's, but being filmed for a
