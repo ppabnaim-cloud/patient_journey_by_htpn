@@ -101,10 +101,22 @@ export const SHOWCASE = [
     theme: { base: '#4A4066', deep: '#2A2440' },
     goTo: 'wayfinding' },
 
-  /* Raja Permaisuri Agong on the ward, at the renaming of Hospital Kajang
-     to Hospital Tengku Permaisuri Norashikin. Supplied by HTPN from Berita
-     Harian, Feb 2025 — SEE THE NOTE ON PERMISSION AT THE FOOT OF THIS FILE
-     before this one is published. */
+  /* Two HTPN officers, hand on heart. A frame from HTPN's own video,
+     supplied by Dr Naim on 12 Dec 2026, replacing the Berita Harian
+     photograph of the renaming — which removes one of the two copyright
+     questions at the foot of this file, since this one is the hospital's.
+
+     ONE OFFICER, NOT TWO, and that is forced rather than chosen. The frame
+     is 16:9 and the card is 3:4, so the widest upright box it can yield is
+     540 of its 1280 pixels; the two men are about 550 apart, so no 3:4 crop
+     holds both faces. Letterboxing the whole frame was tried and shrank
+     them to nothing between two blurred bands. The officer on the left was
+     taken for the cleaner background and the larger gesture; the officer on
+     the right is one crop away if he is wanted instead.
+
+     The crop also stops above y=612 to leave out the burned-in subtitle,
+     "Kami berbangga..", which would otherwise sit on the card in one
+     language only. */
   { id: 'feedback',
     photo: 'showcase/feedback.jpg',
     name: { en: 'Feedback & appreciation', ms: 'Maklum balas & penghargaan' },
@@ -193,13 +205,20 @@ export const SHOWCASE = [
 /* ---------------------------------------------------------------------------
    TWO THINGS TO SETTLE BEFORE THIS GOES TO PATIENTS
 
-   1. PERMISSION. The wayfinding and feedback photographs came from a
-      commercial directory and a newspaper, and a news photograph is usually
-      the agency's copyright rather than the hospital's, whoever appears in
-      it. The Ministry's own photograph is a different matter. Written
-      permission, or a replacement taken by HTPN, belongs in place before
-      publication; a credit line can be added to each card if the licence
+   1. PERMISSION, now one photograph rather than two. The feedback card's
+      Berita Harian frame was replaced on 12 Dec 2026 by HTPN's own video
+      still, so that question is closed. What remains is the WAYFINDING
+      photograph, which came from a commercial directory (databook.com.my)
+      and is not the hospital's to publish. The rakyat card is the
+      Ministry's own photograph, which is a different matter. Written
+      permission, or an aerial shot taken by HTPN, belongs in place before
+      publication; a credit line can be added to the card if the licence
       asks for one.
+
+      Note also that the two officers in the feedback photograph are
+      identifiable people. The frame is HTPN's, but being filmed for a
+      hospital video is not the same as agreeing to appear on the home
+      screen of an app, and a word with them costs nothing.
 
    2. ONE DRAWN CARD IS STILL STANDING IN FOR SOMETHING BETTER.
       `appointments` wants a photograph of HTPN's own. It is not urgent and
