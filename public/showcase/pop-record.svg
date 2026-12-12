@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="182 240 536 672" width="536" height="672" role="img">
+  <!-- The lifted half of the record card: four hospital marks feeding one
+       sheet, which is the whole tab in a picture. Transparent ground, and a
+       viewBox cropped to the ink, so the CSS sizes it off the card and lets
+       it rise above the card's top edge.
+       The marks were drawn across 102..798 while this was painted flat ON
+       the card. Lifted, that spread put the two outer marks outside the
+       frame and over the cards either side, so they are pulled in to
+       190..710: the motif is now taller than it is wide, which is what lets
+       it break the top edge without breaking the sides.
+       No words anywhere — the name plate carries the name, in whichever
+       language the patient has chosen. -->
+  <g fill="none" stroke="#fff" stroke-opacity=".40" stroke-width="7" stroke-linecap="round">
+    <path d="M450 660 C 450 750, 238 730, 238 806"/>
+    <path d="M450 660 C 450 750, 379 730, 379 806"/>
+    <path d="M450 660 C 450 750, 521 730, 521 806"/>
+    <path d="M450 660 C 450 750, 662 730, 662 806"/>
+  </g>
+  <path d="M326 250 H540 L600 310 V614 a26 26 0 0 1-26 26 H326 a26 26 0 0 1-26-26 V276 a26 26 0 0 1 26-26 Z"
+        fill="#fff"/>
+  <path d="M540 250 L600 310 H540 Z" fill="#9FBFDD"/>
+  <rect x="346" y="300" width="150" height="30" rx="12" fill="#2563A8" opacity=".88"/>
+  <g fill="#2563A8" opacity=".30">
+    <rect x="346" y="374" width="208" height="18" rx="9"/>
+    <rect x="346" y="426" width="208" height="18" rx="9"/>
+    <rect x="346" y="478" width="208" height="18" rx="9"/>
+    <rect x="346" y="530" width="124" height="18" rx="9"/>
+  </g>
+  <circle cx="450" cy="656" r="12" fill="#fff"/>
+  <g>
+    <g transform="translate(190,812)">
+      <rect width="96" height="96" rx="25" fill="#fff" opacity=".94"/>
+      <rect x="39" y="20" width="18" height="56" rx="7" fill="#2563A8"/>
+      <rect x="20" y="39" width="56" height="18" rx="7" fill="#2563A8"/>
+    </g>
+    <g transform="translate(331,812)">
+      <rect width="96" height="96" rx="25" fill="#fff" opacity=".94"/>
+      <rect x="39" y="20" width="18" height="56" rx="7" fill="#2563A8"/>
+      <rect x="20" y="39" width="56" height="18" rx="7" fill="#2563A8"/>
+    </g>
+    <g transform="translate(473,812)">
+      <rect width="96" height="96" rx="25" fill="#fff" opacity=".94"/>
+      <rect x="39" y="20" width="18" height="56" rx="7" fill="#2563A8"/>
+      <rect x="20" y="39" width="56" height="18" rx="7" fill="#2563A8"/>
+    </g>
+    <g transform="translate(614,812)">
+      <rect width="96" height="96" rx="25" fill="#fff" opacity=".94"/>
+      <rect x="39" y="20" width="18" height="56" rx="7" fill="#2563A8"/>
+      <rect x="20" y="39" width="56" height="18" rx="7" fill="#2563A8"/>
+    </g>
+  </g>
+</svg>

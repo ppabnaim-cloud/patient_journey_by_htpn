@@ -391,8 +391,8 @@ check('the flat deck that holds them both is still there',
       head is cropped off — which is exactly what happened: 165% of a
       198px card became a 454px-tall image inside a 264px card. */
 const css = readFileSync(new URL('../src/styles.js', import.meta.url), 'utf8')
-const popRule = css.slice(css.indexOf('.showcard img.pop {'),
-                          css.indexOf('.showcard[data-off="0"] img.pop'))
+const popStart = css.indexOf('.showcard img.pop {')
+const popRule = css.slice(popStart, css.indexOf('}', popStart))
 check('the cut-out keeps its own shape, not the card\'s 3 / 4',
   /aspect-ratio:\s*auto/.test(popRule) && /height:\s*auto/.test(popRule), true)
 
@@ -400,6 +400,23 @@ check('the cut-out keeps its own shape, not the card\'s 3 / 4',
       above the reduced-motion rule, which went on naming .pop and silently
       stopped applying. */
 const rm = css.slice(css.indexOf('prefers-reduced-motion'))
+/* Dr Naim asked for every card to be lifted, not only the two with people
+   in them, on 12 Dec 2026. A card that loses its cut-out would fall back to
+   a flat picture beside six lifted ones, which looks like a loading state
+   rather than a choice. */
+check('every card carries a cut-out', SHOWCASE.filter(c => !c.pop).map(c => c.id).join(', '), '')
+/* And the cut-out is shown on every card in the row, not only the centred
+   one: hiding it off-centre leaves the cards whose ground is a plain colour
+   plate looking blank from the wings. */
+check('the cut-out is not hidden off-centre',
+  /\[data-off="0"\]\s*img\.pop\s*\{\s*opacity/.test(css), false)
+
+/* ...but only the centred card lets its cut-out out of the frame. Without
+   this clip, six subjects spill across the one card the patient is looking
+   at, which reads as noise rather than as depth. */
+check('a card off to the side keeps its cut-out inside its frame',
+  /\.showcard:not\(\[data-off="0"\]\)\s*\{[^}]*overflow:\s*hidden/.test(css), true)
+
 check('reduced motion still reaches the cut-out',
   /\.showcard img\.pop \{ transition-duration/.test(rm.slice(0, 400)) ||
   /img\.pop/.test(rm.slice(0, 400)), true)

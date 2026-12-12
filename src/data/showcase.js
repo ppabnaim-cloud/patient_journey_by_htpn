@@ -106,6 +106,12 @@ export const SHOWCASE = [
      road. */
   { id: 'wayfinding',
     photo: 'showcase/wayfinding.jpg',
+    /* The aerial stays on the card but is blurred and dimmed, and the
+       entrance porch is cut out of the SAME frame and laid over it sharp.
+       That is why there is no duplicate to see: the copy underneath is out
+       of focus, so the two read as one photograph with depth rather than
+       as the same building printed twice. */
+    pop: { src: 'showcase/pop-wayfinding.webp', width: '91%', bottom: '16%' },
     name: { en: 'Finding your way in HTPN', ms: 'Mencari arah di HTPN' },
     line: { en: 'Two sites, forty locations, each with its own pin',
             ms: 'Dua lokasi utama, empat puluh tempat, setiap satu dengan pinnya' },
@@ -171,6 +177,10 @@ export const SHOWCASE = [
      row, so it is the card the band opens on. */
   { id: 'record',
     photo: 'showcase/record.svg',
+    /* Drawn in two files: record.svg is the ground, pop-record.svg the
+       sheet and its four hospitals. Split rather than scaled, so nothing
+       is ever drawn twice. */
+    pop: { src: 'showcase/pop-record.svg', width: '99%', bottom: '22%' },
     name: { en: '1 Patient 1 Record', ms: '1 Pesakit 1 Rekod' },
     line: { en: 'Every hospital you attend, in one record you hold',
             ms: 'Setiap hospital anda hadiri, dalam satu rekod milik anda' },
@@ -184,6 +194,7 @@ export const SHOWCASE = [
      other, and the patient is the only person who can see both. */
   { id: 'appointments',
     photo: 'showcase/appointments.svg',
+    pop: { src: 'showcase/pop-appointments.svg', width: '99%', bottom: '22%' },
     name: { en: 'Your appointments', ms: 'Temujanji anda' },
     line: { en: 'Several hospitals on one calendar, and the clashes marked',
             ms: 'Beberapa hospital dalam satu kalendar, pertembungan ditanda' },
@@ -195,7 +206,16 @@ export const SHOWCASE = [
      screens a patient will recognise. Cropped from public/posters, which is
      where the full poster already lives. */
   { id: 'iqms',
-    photo: 'showcase/iqms.jpg',
+    photo: 'showcase/iqms.jpg', ground: '#1F5E7A',
+    /* This card was a crop of HTPN's own poster, whose ground is a bright
+       purple that ran straight into the MyUBAT card beside it. The
+       near-twin check never saw it, because it compares the cards' own
+       colours and cannot see inside a photograph. Rebuilt on this card's
+       own teal, carrying the Jata Negara and the two ministry lines keyed
+       off the poster's flat purple, with the screens lifted in front.
+       The black iQMS wordmark was dropped rather than recoloured: it is
+       unreadable on teal, and both screens in the cut-out carry it. */
+    pop: { src: 'showcase/pop-iqms.webp', width: '140%', bottom: '6%' },
     name: { en: 'iQMS — the queue', ms: 'iQMS — giliran' },
     line: { en: 'Check your number before you set off',
             ms: 'Semak nombor giliran anda sebelum bertolak' },
@@ -219,7 +239,14 @@ export const SHOWCASE = [
      THE CARD TAKES THE LOGO'S PURPLE, which is why two other cards moved —
      see the note at the foot of this file. */
   { id: 'myubat',
-    photo: 'showcase/myubat.jpg',
+    photo: 'showcase/myubat.jpg', ground: '#5E308D',
+    /* The mark comes off its supplied ground by luminance for the white
+       type, and by a rounded rectangle for the icon tile, whose dark
+       outline no luminance test would ever keep. The drop shadow baked
+       into the file is left behind on the card, which is the only reason
+       this works at all: lifted onto anything but purple it would fringe.
+       A clean mark on transparency would still be worth having. */
+    pop: { src: 'showcase/pop-myubat.webp', width: '165%', bottom: '30%' },
     name: { en: 'MyUBAT', ms: 'MyUBAT' },
     line: { en: 'Your medicines, and where to collect them',
             ms: 'Ubat anda, dan di mana hendak mengambilnya' },
@@ -266,43 +293,64 @@ export const SHOWCASE = [
       scripts/engine-check.mjs, which now fails the build on a near-twin
       rather than only on an exact repeat.
 
-   4. DEPTH, AND WHAT IT CAN AND CANNOT BE APPLIED TO. Dr Naim asked for
-      the carousel to read as 3D, and for the subjects to come alive, on
-      12 Dec 2026. Two separate things were built for that.
+   4. DEPTH. Dr Naim asked for the carousel to read as 3D and for the
+      subjects to come alive on 12 Dec 2026, and on seeing it done for two
+      cards asked for the remaining five. Two separate mechanisms.
 
-      The TILT is on all seven. The stage is a real 3D space (1100px of
-      perspective), so the cards either side turn away from the viewer
-      instead of merely shrinking. Nothing here is per-card and nothing
-      can fall out of step with the data.
+      The TILT is on all seven and is pure CSS. The stage is a real 3D
+      space (1100px of perspective), so the cards either side turn away
+      from the viewer instead of merely shrinking. Nothing here is
+      per-card and nothing can fall out of step with the data.
 
-      The CUT-OUT is on two, and only two: feedback and rakyat. It lifts
-      the subject off the photograph so that the person stands in front
-      of the card's frame rather than inside it, which is what makes a
-      card look alive rather than merely tilted. It needs a subject that
-      can be lifted, and five of the seven have none:
+      The CUT-OUT is now on all seven too. Each card is a ground plus a
+      subject drawn in front of it, free of the frame. Only the CENTRED
+      card lets its subject out; every other card clips, because seven
+      subjects loose on one stage is noise, not depth. How each subject
+      was lifted, and what it cost:
 
-        wayfinding   an aerial of the hospital. A building seen from the
-                     air has no figure to lift; cutting the roofline out
-                     would leave a shape nobody reads as a hospital.
-        iqms         a crop of HTPN's own queue poster. The poster IS the
-                     picture; there is nothing behind it to stand out of.
-        myubat       the real mark, as supplied. It arrived with its drop
-                     shadow baked onto a purple ground, so a segmentation
-                     of it keeps a purple fringe and eats into the M and
-                     the y. It was tried and thrown away rather than
-                     shipped. A clean mark on transparency, which HTPN's
-                     pharmacy would hold, would make this card work; the
-                     ask for one is in note (2) above.
-        record       drawn, on purpose, and should stay drawn.
-        appointments drawn, and a stand-in until a photograph arrives.
-                     Whatever photograph that is will decide whether this
-                     card can carry a cut-out.
+        wayfinding   The entrance porch, cut by hand along a polygon: the
+                     building is architecture in an aerial, and the
+                     salient-object segmenter finds nothing in that. The
+                     aerial STAYS on the card, blurred and dimmed, and the
+                     sharp porch is laid over its own blurred self, so the
+                     two read as one photograph with depth rather than as
+                     the same building printed twice.
+        feedback     The two officers, segmented, the gap between them
+                     closed, and feathered away at the waist.
+        rakyat       The Minister, segmented and feathered the same way.
+        record       Redrawn as two files, ground and motif. The four
+                     hospital marks were spread across 102..798 while the
+                     motif was painted flat on the card; lifted, that put
+                     the outer two over the cards either side, so they
+                     were pulled in to 190..710. The motif is now taller
+                     than it is wide, which is what lets it break the top
+                     edge without breaking the sides.
+        appointments Same split, same reason. Still a drawn stand-in
+                     waiting on a photograph of HTPN's own.
+        iqms        The screens. This card was a crop of HTPN's own
+                     poster, whose ground is a bright purple that ran
+                     straight into the MyUBAT card beside it — the
+                     near-twin check never saw it, because it compares the
+                     cards' own colours and cannot see inside a
+                     photograph. Rebuilt on this card's own teal with the
+                     Jata Negara keyed off the poster's flat purple. The
+                     black iQMS wordmark was dropped rather than
+                     recoloured: it is unreadable on teal, and both
+                     screens in the cut-out already carry it.
+        myubat       The mark, by luminance for the white type and by a
+                     rounded rectangle for the icon tile. Its drop shadow
+                     is baked onto purple and is left behind on the card.
+                     This works only because the card is purple too; a
+                     clean mark on transparency is still worth asking the
+                     pharmacy for.
 
-      So the honest position is: tilt everywhere, cut-outs where there is
-      a person. Lifting a motif off the two drawn cards was tried and
-      dropped — a drawn icon breaking its own frame reads as a mistake,
-      not as depth, and it would have meant redrawing both compositions
-      so the lines still reached the part that had moved.
+      Three of the seven grounds are now generated colour plates rather
+      than photographs (feedback, rakyat, myubat) and two more are
+      generated from a photograph (wayfinding blurred, iqms rebuilt). The
+      recipe is one function: the same gradient the band's own header
+      uses, 88% base + 12% white at the top, base at 34%, deep at the
+      foot, with one soft white glow high and centred. A card generated
+      that way is indistinguishable from the CSS behind it.
    ------------------------------------------------------------------------ */
 
 /* The band's own wording. Shown only when SHOWCASE has entries. */

@@ -452,8 +452,13 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
   transition: transform 520ms cubic-bezier(.22, .61, .36, 1),
               box-shadow 520ms cubic-bezier(.22, .61, .36, 1), opacity 420ms ease;
 }
-/* The image carries the rounding now. The card itself cannot clip, because
-   a cut-out has to be free to rise above the card's top edge. */
+/* The image carries the rounding now. The CENTRED card cannot clip,
+   because its cut-out has to be free to rise above the card's top edge.
+   Every other card does clip: a card off to the side still shows its
+   subject, so it is never a blank colour plate, but the subject stays
+   inside its own frame instead of spilling across the card in front of
+   it. Seven subjects loose on one stage is noise, not depth. */
+.showcard:not([data-off="0"]) { overflow: hidden; }
 .showcard > img { border-radius: 15px; }
 .showcard img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
   background: color-mix(in srgb, var(--show) 22%, #000); }
@@ -486,8 +491,12 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
    window and the person is in front of it, not behind it.
    It is pointer-events: none so the card underneath still takes the tap,
    and it is NOT clipped, which is why .showcard gave up overflow: hidden.
-   Only the centred card shows one: at 32 and 42 degrees of rotation a
-   flat cut-out reads as a sticker lying on its side. */
+   Every card shows one, not only the centred card. The cut-out is a child
+   of the card and the card is preserve-3d, so it turns with the card and
+   stays on the card's own plane: a side card shows its subject standing
+   proud of a tilted frame, which is the point. Hiding it off-centre also
+   left the two cards whose ground is a plain colour plate looking blank
+   from the wings. */
 /* The aspect-ratio reset is the whole of it. .showcard img above crops
    every image on the card to the card's own 3 / 4, which is right for a
    photograph filling the frame and wrong for a cut-out: it stretched the
@@ -498,10 +507,8 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
   height: auto; aspect-ratio: auto; object-fit: contain;
   background: none; padding: 0; border-radius: 0;
   transform: translateX(-50%); transform-origin: 50% 100%;
-  pointer-events: none; display: block; opacity: 0;
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .42));
-  transition: opacity 300ms ease 160ms; }
-.showcard[data-off="0"] img.pop { opacity: 1; }
+  pointer-events: none; display: block;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .42)); }
 
 /* The name plate sits across the foot of the centred card, the way the
    pattern it is modelled on puts it across the person. It is a child of
