@@ -375,10 +375,12 @@ export const SHOWCASE_SECTION = {
     en: 'Hospital Tengku Permaisuri Norashikin',
     ms: 'Hospital Tengku Permaisuri Norashikin'
   },
+  /* NOT SHOWN ANY MORE. The heading was deleted from the band on
+     12 Dec 2026; this is now the band's accessible name only, carried on
+     the section's aria-label, so that a landmark holding seven tab stops
+     can be announced as something rather than as "group". It is kept in
+     both languages for the same reason every other string here is. */
   title: {
-    /* Shorter than the obvious translation of the Malay: "The hospital, its
-       departments and facilities" wrapped to two lines at every phone width
-       while the Malay sat on one. */
     en: 'Hospital, departments and facilities',
     ms: 'Hospital, jabatan dan kemudahan'
   },

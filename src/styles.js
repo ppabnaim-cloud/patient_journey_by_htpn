@@ -420,11 +420,13 @@ blockquote.quote cite { display: block; margin-top: 5px; font-style: normal;
    gradient, not a flat colour. The line is already small, uppercase and
    letterspaced; it does not also need dimming. */
 .showeyebrow {
-  margin: 0 14px 1px; text-align: center; color: #fff;
+  margin: 0 14px 11px; text-align: center; color: #fff;
   font-size: 10px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase;
 }
-.showtitle { margin: 0 14px 10px; text-align: center; color: #fff; font-size: 18px;
-  font-weight: 800; line-height: 1.22; }
+/* .showtitle is gone — the band's heading was deleted on 12 Dec 2026 and
+   its wording now lives only on the section's aria-label. The bottom
+   margin it used to carry moves onto the eyebrow, which would otherwise
+   sit straight on top of the stage. */
 
 /* REAL DEPTH, not a flat fan. The stage is a 3D space, so the cards to
    either side turn away from the viewer instead of merely shrinking, the

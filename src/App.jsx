@@ -586,7 +586,12 @@ function ShowcaseBand ({ goTo, counts = {} }) {
              aria-label={pick(SHOWCASE_SECTION.title, lang)}>
       <div className="showtop">
         <p className="showeyebrow">{t(SHOWCASE_SECTION.eyebrow)}</p>
-        <h2 className="showtitle">{t(SHOWCASE_SECTION.title)}</h2>
+        {/* The heading that used to sit here was deleted on Dr Naim's
+            instruction of 12 Dec 2026. SHOWCASE_SECTION.title is NOT
+            deleted with it: it is still the band's accessible name, on the
+            aria-label above, because a landmark with seven tab stops in it
+            has to be announceable as something. A screen reader reads it;
+            nobody sees it. */}
 
         {/* The deck is flat; the stage inside it is a 3D space. The plate
             has to sit out here, a sibling of the stage, because the stage
